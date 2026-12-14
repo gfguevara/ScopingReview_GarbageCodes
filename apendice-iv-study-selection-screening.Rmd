@@ -1,0 +1,182 @@
+---
+title: "Appendix IV: Study Selection, Screening Protocol, and Exclusion Taxonomy"
+output:
+  pdf_document:
+    toc: false
+    number_sections: true
+    latex_engine: pdflatex
+  html_document:
+    toc: true
+    toc_depth: 3
+    theme: readable
+geometry: "left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm"
+header-includes:
+  - \usepackage{fvextra}
+  - \fvset{breaklines=true}
+  - \usepackage{amsmath}
+  - \usepackage{microtype}
+  - \usepackage{booktabs}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval = FALSE)
+```
+
+```{css, echo=FALSE}
+/* Ensure clean line wraps in HTML output */
+pre, code {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+table {
+  width: 100%;
+  margin-bottom: 1.5em;
+  border-collapse: collapse;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+```
+
+# Protocol Context & Screening Architecture
+
+- **Review Title:** Quantitative Methodologies for the Redistribution and Correction of "Garbage Codes" in Population Mortality Registries and Their Applicability to Individual-Level Microsimulation: A Scoping Review
+- **Methodological Framework:** Joanna Briggs Institute (JBI, 2024 update) Scoping Review Guidelines & PRISMA-ScR
+- **Appendix Designation:** Appendix II — Study Selection Flow, Eligibility Screening Criteria, and Discrepancy Adjudication Protocol
+- **Operational Implementation:** Executed via R-based systematic review workflows (`synthesisr` for deduplication, `revtools` for blind title/abstract screening with Latent Dirichlet Allocation [LDA] topic support) and paired consensus extraction.
+- **Geographic Scope:** **Global** (All countries eligible; High-Income [HIC], Upper-Middle-Income [UMIC], Lower-Middle-Income [LMIC], and Low-Income [LIC] jurisdictions to capture both foundational benchmark algorithms and real-world implementations in data-sparse settings).
+
+---
+
+# Eligibility Criteria (PCC Framework)
+
+Eligibility bounds are defined strictly a priori following the JBI Population, Concept, and Context (PCC) mnemonic:
+
+| PCC Component | Inclusion Criteria | Exclusion Criteria |
+|:---|:---|:---|
+| **Population (P)** | - Population-based mortality microdata or macro-registries.<br>- Civil Registration and Vital Statistics (CRVS) systems.<br>- National or subnational death certificate registries.<br>- Verbal autopsy (VA) population cohorts or Sample Vital Registration Systems (e.g., SRS, DSP).<br>- Human mortality data across all age tiers and sexes. | - Studies analyzing clinical trial patient samples exclusively without population registry inference.<br>- Small hospital-based case series (< 50 deaths) with no intent of population-level cause-of-death calibration.<br>- Non-human mortality data. |
+| **Concept (C)** | - Quantitative algorithms for identifying, cleaning, or reallocating ill-defined causes of death (IDDs) and garbage codes (GCs; Naghavi Levels 1--4).<br>- Statistical, demographic, or computational reallocation models (e.g., proportional pro-rata, Ledermann regression, empirical hospital chart audits, MCoD Bayesian multinomial models, Machine Learning classifiers [Random Forest, XGBoost, Neural Nets], or Coarsened Exact Matching [CEM]). | - Purely descriptive epidemiological studies reporting crude proportions of ill-defined deaths without testing or applying an explicit redistribution/correction algorithm.<br>- Purely qualitative studies, legal reviews, or administrative narrative commentaries lacking mathematical or computational formulations. |
+| **Context (Context)** | - **Global jurisdiction:** Any country or administrative territory worldwide (HIC, UMIC, LMIC, LIC).<br>- Analysis evaluates data quality, reallocation plausibility, cause-specific distortion, or downstream parameterization feasibility (including transition probability assignment in microsimulations or agent-based models). | - Studies where underlying death data origin and geographical context are completely unspecified.<br>- Methodological algorithms designed exclusively for hospital billing without epidemiological mortality classification intent. |
+| **Types of Evidence** | - Peer-reviewed original research articles.<br>- Methodological working papers, doctoral dissertations, and technical monographs (e.g., WHO, IHME, GBD technical appendices).<br>- Published conference proceedings with complete methodology. | - Editorials, letters to the editor without original data/methods, commentaries, study protocols, and book reviews. |
+
+---
+
+# Two-Stage Screening Workflow
+
+```
+[ Primary Database Retrieval: PubMed, Embase, Scopus, WoS, SciELO, LILACS ]
+                                  |
+                                  v
+         [ Step 1: Automated Fuzzy Deduplication in R (synthesisr) ]
+                                  |
+                                  v
+         [ Step 2: Title & Abstract Double-Blind Screening (revtools) ]
+              - Screener 1 (Blinded)  vs.  Screener 2 (Blinded)
+              - Cohen's Kappa Concordance Calibration (Target >= 0.80)
+                                  |
+                   +--------------+--------------+
+                   |                             |
+             [ Agreement: Yes ]            [ Conflict ]
+                   |                             |
+                   |                             v
+                   |              [ Formal Adjudication Meeting ]
+                   |              (Consensus or 3rd Senior Reviewer)
+                   |                             |
+                   +--------------+--------------+
+                                  |
+                                  v
+       [ Step 3: Full-Text Eligibility Appraisal (Independent Double-Review) ]
+              - PCC Inclusion Verification
+              - Coding Explicit Reason for Exclusion (Hierarchical Tagging)
+                                  |
+                                  v
+       [ Included Studies for Data Charting (Matrix: Appendix IV / JBI) ]
+```
+
+---
+
+# Full-Text Screening Decision Tool & Reason Coding
+
+Reviewers must evaluate retrieved full-text manuscripts against the following hierarchical exclusion cascade. The first violated criterion determines the reported primary exclusion code for the PRISMA-ScR flow diagram:
+
+```text
+================================================================================
+                    FULL-TEXT SCREENING DECISION ALGORITHM
+================================================================================
+
+[Q1: POPULATION CHECK]
+Does the study evaluate population-based mortality records, CRVS systems, 
+death certificate databases, or population vital registries?
+   |
+   +---> NO  --> EXCLUDE: Code [EXC-P: Ineligible Population / Non-Registry]
+   |
+   +---> YES --> Proceed to Q2.
+
+[Q2: CONCEPT CHECK - GARBAGE CODE TARGETING]
+Does the study specifically target ill-defined deaths, unspecified cause codes,
+or garbage codes (ICD Chapter XVIII, Naghavi Levels 1 to 4, or major GCs)?
+   |
+   +---> NO  --> EXCLUDE: Code [EXC-C1: No Garbage Code Focus]
+   |
+   +---> YES --> Proceed to Q3.
+
+[Q3: CONCEPT CHECK - QUANTITATIVE ALGORITHMIC CORRECTION]
+Does the study propose, formalize, validate, or empirically apply a 
+quantitative redistribution, reclassification, or statistical correction 
+methodology (not just reporting raw percentages)?
+   |
+   +---> NO  --> EXCLUDE: Code [EXC-C2: Descriptive Only / No Algorithm]
+   |
+   +---> YES --> Proceed to Q4.
+
+[Q4: DATA SUFFICIENCY CHECK]
+Does the paper report sufficient methodological information (equations, 
+proportions, model architecture, or covariate conditioning sets) to permit 
+data charting into the JBI extraction matrix?
+   |
+   +---> NO  --> [Action: Author Contact initiated (2 attempts / 3 weeks)]
+   |                 |
+   |                 +---> Unresolved --> EXCLUDE: Code [EXC-D: Insufficient Data]
+   |
+   +---> YES --> Proceed to Q5.
+
+[Q5: STUDY TYPOLOGY CHECK]
+Is the document an original methodological paper, empirical research report, 
+or complete technical monograph (not an editorial, abstract-only, or note)?
+   |
+   +---> NO  --> EXCLUDE: Code [EXC-T: Ineligible Publication Type]
+   |
+   +---> YES --> INCLUDE STUDY FOR SYSTEMATIC DATA CHARTING (Appendix IV)
+================================================================================
+```
+
+---
+
+# Reviewer Screening Record Form (Template)
+
+This standardized form is used by screeners during full-text review calibration and discrepancy adjudication:
+
+| Field Identifier | Field Label | Screener 1 Entry | Screener 2 Entry | Consensus / Final Adjudication |
+|:---|:---|:---|:---|:---|
+| **REC-01** | Record Citation ID (BibTeX Key) | | | |
+| **REC-02** | Primary Reviewer Initials | | | |
+| **REC-03** | Screening Date (YYYY-MM-DD) | | | |
+| **PCC-P** | Population Criterion Met? (Y / N) | | | |
+| **PCC-C1** | Targets Garbage Codes / IDDs? (Y / N) | | | |
+| **PCC-C2** | Quantitative Algorithm Applied? (Y / N) | | | |
+| **PCC-CTX**| Context Geographic Setting Reported? | | | |
+| **PCC-TYP**| Eligible Study Design? (Y / N) | | | |
+| **DECISION**| **Final Stage 2 Decision** | [ ] Include<br>[ ] Exclude | [ ] Include<br>[ ] Exclude | [ ] Include<br>[ ] Exclude |
+| **EXC-CODE**| If Excluded, Primary Exclusion Tag | [ ] EXC-P<br>[ ] EXC-C1<br>[ ] EXC-C2<br>[ ] EXC-D<br>[ ] EXC-T | [ ] EXC-P<br>[ ] EXC-C1<br>[ ] EXC-C2<br>[ ] EXC-D<br>[ ] EXC-T | [ ] EXC-P<br>[ ] EXC-C1<br>[ ] EXC-C2<br>[ ] EXC-D<br>[ ] EXC-T |
+| **NOTES** | Reviewer Qualitative Notes / Flags | | | |
+
+---
+
+# Inter-Rater Reliability & Discrepancy Adjudication Protocol
+
+1. **Pilot Phase Calibration:** Prior to screening the full deduplicated corpus, a random subset of 5% of records (minimum 50 citations, selected via `set.seed(202611)` in R) will be screened independently by both reviewers.
+2. **Concordance Metric:** Inter-rater agreement will be evaluated using Cohen's unweighted kappa ($\kappa$):
+   $$\kappa = \frac{P_o - P_e}{1 - P_e}$$
+   where $P_o$ is the observed proportion of pairwise agreement and $P_e$ is the expected agreement under chance alone. Screening proceeds to the full corpus only when $\kappa \ge 0.80$ (indicating robust concordance).
+3. **Discrepancy Resolution:** Disagreements during Phase 1 (Title/Abstract) will default to liberal inclusion for full-text review. Disagreements during Phase 2 (Full Text) will be discussed in scheduled consensus meetings; if consensus is not reached, a third senior reviewer will make the binding final adjudication.

@@ -1,3 +1,18 @@
+% --- FORZAR DEFINICION DEL ENTORNO SHADED ---
+\usepackage{framed}
+\usepackage{xcolor}
+
+\definecolor{shadecolor}{RGB}{245, 245, 245}
+
+% Definir o redefinir Shaded y Highlighting incondicionalmente
+\makeatletter
+\providecommand{\Shaded}{}
+\renewenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+
+\providecommand{\Highlighting}{}
+\renewenvironment{Highlighting}{}{}
+\makeatother
+% --------------------------------------------
 % Tablas en vertical, ajustadas al ancho del texto
 \usepackage{etoolbox}
 \usepackage{fvextra}
@@ -14,3 +29,25 @@
 \usepackage{titlesec}
 \titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
 \titlespacing*{\paragraph}{0pt}{1.5ex plus .2ex}{0.8ex}
+% Definición requerida para bloques de código sombreados de Pandoc
+\usepackage{framed}
+\usepackage{xcolor}
+
+\makeatletter
+\@ifundefined{Shaded}{
+  \definecolor{shadecolor}{RGB}{248,248,248}
+  \newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+}{}
+\@ifundefined{Highlighting}{
+  \newenvironment{Highlighting}{}{}
+}{}
+\makeatother
+% --- AJUSTE DE MÁRGENES Y AUTORES MULTILÍNEA ---
+\usepackage{geometry}
+\geometry{top=2.54cm, bottom=2.54cm, left=2.54cm, right=2.54cm}
+
+% Permite que la lista de autores salte de línea y no se desborde
+\usepackage{authblk}
+\renewcommand\Authfont{\fontsize{11}{14}\selectfont\bfseries}
+\renewcommand\Affilfont{\fontsize{9}{12}\selectfont\normalfont\itshape}
+\setlength{\affilsep}{0.8em}

@@ -1,0 +1,190 @@
+---
+title: "Appendix V: Data Extraction Instrument, Codebook, and Microsimulation Readiness Level (MRL) Criteria"
+output:
+  pdf_document:
+    toc: false
+    number_sections: true
+    latex_engine: pdflatex
+  html_document:
+    toc: true
+    toc_depth: 3
+    theme: readable
+geometry: "left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm"
+header-includes:
+  - \usepackage{fvextra}
+  - \fvset{breaklines=true}
+  - \usepackage{amsmath}
+  - \usepackage{amssymb}
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{microtype}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval = FALSE)
+```
+
+```{css, echo=FALSE}
+pre, code {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+.table {
+  font-size: 11px;
+}
+```
+
+# Protocol Context & Operational Principles
+
+- **Review Title:** Quantitative Methodologies for the Redistribution and Correction of "Garbage Codes" in Population Mortality Registries and Their Applicability to Individual-Level Microsimulation: A Scoping Review
+- **Appendix Designation:** Appendix V — Data Extraction Instrument, Standardized Codebook, and MRL Operationalization
+- **Methodological Reference:** Joanna Briggs Institute (JBI, 2024 update) Scoping Review Guidelines and PRISMA-ScR (Items 10 and 11)
+- **Geographic & Temporal Scope:** Global scope (all World Bank income tiers: HIC, UMIC, LMIC, LIC) with no temporal cutoffs (1946–2026).
+- **Extraction Protocol:** In accordance with JBI standards, data extraction will be executed independently and in duplicate by two blinded reviewers using a calibrated electronic extraction matrix. Discrepancies will be logged and resolved via consensus adjudication or third-party arbitration.
+
+---
+
+# Standardized Data Dictionary and Codebook (24 Extraction Variables)
+
+The extraction instrument operationalizes 24 standardized variables organized across seven analytical dimensions:
+
+| Field ID | Variable Name | Conceptual Domain | Data Type | Permitted Values / Classification Taxonomy | Operational Definition & Extraction Guidance |
+|:---|:---|:---|:---|:---|:---|
+| **1** | `study_id` | Identification | String | Unique slug (e.g., *Murray1996*, *Scohy2025*) | BibTeX alphanumeric citation key uniquely identifying the published study. |
+| **2** | `first_author` | Identification | Text | First Author et al., Year | Formal citation of primary authorship. |
+| **3** | `pub_year` | Identification | Integer | 1946 to 2026 | Calendar year of publication. |
+| **4** | `article_title` | Identification | Text | Complete peer-reviewed title | Full title of the peer-reviewed manuscript or technical monograph. |
+| **5** | `country_context` | Setting | Text | Country name, Region, or *Global* | Geographic jurisdiction or registry territory evaluated (Global scope, no exclusion). |
+| **6** | `admin_scale` | Setting | Categorical | *National*, *Subnational*, *Multi-country*, *Global* | Administrative granularity of mortality data (national microdata vs municipal/district). |
+| **7** | `study_design` | Methodology | Categorical | *Algorithm Development*, *Cross-Sectional*, *Validation*, *Review* | Primary epidemiological or computational architecture of the publication. |
+| **8** | `data_source` | Infrastructure | Categorical | *CRVS Microdata*, *Hospital Registry*, *Verbal Autopsy*, *DSP System* | Vital statistics or health information infrastructure analyzed. |
+| **9** | `sample_size` | Data Scale | Alphanumeric | Recorded death count (e.g., *19,303*; *1.44M*) | Total number of death records, certificates, or verbal autopsies audited. |
+| **10** | `icd_version` | Coding System | Categorical | *ICD-9*, *ICD-10*, *ICD-11*, *Mixed/Bridged* | International Classification of Diseases revision applied to the underlying cause. |
+| **11** | `gc_tier_level` | GC Typology | Categorical | *Level 1*, *Level 2*, *Level 3*, *Level 4*, *Levels 1-4* | Naghavi/WHO 4-tier hierarchy: Level 1 (Symptoms), Level 2 (Modes of dying), Level 3 (Complications), Level 4 (Unspecified organ codes). |
+| **12** | `gc_scope` | GC Typology | Categorical | *Major GCs*, *Minor GCs*, *Comprehensive Spectrum* | Scope of garbage coding targeted: high-volume major causes (e.g., heart failure, sepsis, stroke) vs minor unspecified codes. |
+| **13** | `specific_icd_codes`| GC Typology | Text | Explicit ICD codes (e.g., *I50, I64, R00-R99, C80*) | Alphanumeric ICD codes explicitly audited, corrected, or redistributed. |
+| **14** | `method_family` | Algorithmic Family | Categorical | *Proportional Allocation*, *Regression-Based*, *Empirical Linkage*, *MCoD Bayesian*, *Machine Learning* | Primary algorithmic family governing the cleaning and reallocation process. |
+| **15** | `math_formulation` | Algorithmic Family | Text | Equations, loss functions, objective functions | Formal mathematical formulation (e.g., OLS, Dirichlet-multinomial, XGBoost objective, CEM distance). |
+| **16** | `conditioning_vars` | Algorithmic Family | Text | Conditioning covariates | Demographic, spatial, or clinical covariates used (e.g., age groups, sex, subnational location, MCoD chain). |
+| **17** | `validation_strategy`| Model Validation | Categorical | *Empirical Audit*, *Cross-Validation*, *Goodness-of-Fit*, *Plausibility*, *None* | Validation standard used to verify reclassification accuracy against reference standards. |
+| **18** | `epidemiologic_impact`| Synthesis Outcome | Text | Reclassification yield, delta mortality rates | Quantitative impact of redistribution on target causes (e.g., ischemic heart disease, cancer, stroke). |
+| **19** | `cov_preservation` | Microsimulation | Categorical | *Preserved*, *Partially Preserved*, *Lost* | Extent to which individual-level joint distributions are maintained vs collapsed into macro aggregates. |
+| **20** | `aggregation_bias` | Microsimulation | Categorical | *Low Risk*, *Moderate Risk*, *High Risk* | Risk that applying ecological reallocation introduces ecological fallacy when assigned to synthetic individuals. |
+| **21** | `mrl_index` | Microsimulation | Integer | 0 to 3 | Composite Microsimulation Readiness Level index score. |
+| **22** | `risk_of_bias` | Quality Appraisal | Text | *Low*, *Moderate*, *High* + Justification | JBI-aligned qualitative assessment of methodological rigor and reporting transparency. |
+| **23** | `reviewer_notes` | Audit Trail | Text | Free-text qualitative commentary | Operational observations, data anomalies, software links, or secondary repository notes. |
+| **24** | `extraction_status` | Audit Trail | Categorical | *Draft*, *Extracted*, *Cross-Verified*, *Adjudicated* | Quality control tracking status of the charted extraction record. |
+
+---
+
+# Microsimulation Readiness Level (MRL) Operationalization
+
+A central objective of this scoping review is evaluating whether published garbage code correction algorithms produce outputs directly parameterizable into individual-level health microsimulations, or if their application introduces ecological aggregation bias.
+
+## Mathematical Formulation of MRL
+
+The **Microsimulation Readiness Level (MRL)** is defined as a discrete composite index scored from 0 to 3:
+
+$$\text{MRL} = C_{\text{cov}} + C_{\text{gran}} + C_{\text{stoch}}$$
+
+Where each component is evaluated binarily ($C_i \in \{0, 1\}$) against pre-specified criteria:
+
+### Component 1: Individual Covariance Preservation ($C_{\text{cov}}$)
+- **Score = 1 (Preserved):** The algorithm operates at the microdata record level, preserving the multi-dimensional correlation matrix between decedent attributes (e.g., age, sex, socioeconomic status, geographic coordinates, secondary contributory causes).
+- **Score = 0 (Lost / Ecological):** The algorithm collapses microdata into aggregate population proportions, redistributing counts across macro-demographic cells and severing individual-level covariate associations.
+
+### Component 2: Demographic and Spatial Granularity ($C_{\text{gran}}$)
+- **Score = 1 (High Granularity):** Model parameters or conditional reallocation matrices are conditioned on joint granular strata (at minimum: fine age bands [$\le$ 5-year intervals], biological sex, and subnational geographical units).
+- **Score = 0 (Broad / National Pooling):** Reallocation vectors are conditioned solely on broad national-level margins or pooled demographic categories ($> 15$-year age strata), masking localized heterogeneity.
+
+### Component 3: Stochastic Parameterization Capability ($C_{\text{stoch}}$)
+- **Score = 1 (Stochastic / Probabilistic Assignment):** The method yields a formal probability distribution function:
+  $$P(\text{UCoD} = c \mid \mathbf{X} = \mathbf{x}_i, \text{MCoD} = \mathbf{m}_i)$$
+  permitting Monte Carlo sampling of cause assignment at the individual agent level, with explicit quantification of parameter uncertainty.
+- **Score = 0 (Deterministic / Proportional Splitting):** The method splits fractional deaths deterministically into non-integer cause shares (e.g., $0.34$ cardiovascular and $0.66$ respiratory), which cannot be mapped directly to discrete agent state transitions without ad-hoc rounding.
+
+## Decision Rule and Interpretation Tiers
+
+$$\text{Readiness Tier} = \begin{cases} 
+\text{Tier 3: High Readiness (MRL = 3)} & \text{Directly parameterizable into discrete-event microsimulations} \\ 
+\text{Tier 2: Moderate Readiness (MRL = 2)} & \text{Conditionally adaptable via secondary imputation or disaggregation} \\ 
+\text{Tier 1: Low Readiness (MRL } \le 1\text{)} & \text{Purely ecological; severe risk of ecological fallacy in microsimulation} 
+\end{cases}$$
+
+---
+
+# Blank Extraction Matrix Template (Formulario de Extracción Pareada)
+
+Below is the standardized blank extraction table template for charting included studies:
+
+| Field ID | Variable Name | Reviewer 1 Entry | Reviewer 2 Entry | Adjudicated Consensus Value | Notes / Page Reference |
+|:---:|:---|:---|:---|:---|:---|
+| **1** | `study_id` | | | | |
+| **2** | `first_author` | | | | |
+| **3** | `pub_year` | | | | |
+| **4** | `article_title` | | | | |
+| **5** | `country_context` | | | | |
+| **6** | `admin_scale` | | | | |
+| **7** | `study_design` | | | | |
+| **8** | `data_source` | | | | |
+| **9** | `sample_size` | | | | |
+| **10** | `icd_version` | | | | |
+| **11** | `gc_tier_level` | | | | |
+| **12** | `gc_scope` | | | | |
+| **13** | `specific_icd_codes`| | | | | |
+| **14** | `method_family` | | | | |
+| **15** | `math_formulation` | | | | |
+| **16** | `conditioning_vars` | | | | |
+| **17** | `validation_strategy`| | | | | |
+| **18** | `epidemiologic_impact`| | | | | |
+| **19** | `cov_preservation` | | | | |
+| **20** | `aggregation_bias` | | | | |
+| **21** | `mrl_index` | | | | |
+| **22** | `risk_of_bias` | | | | |
+| **23** | `reviewer_notes` | | | | |
+| **24** | `extraction_status` | | | | |
+
+---
+
+# Programmatic Initialization in R (Reproducible Workflow)
+
+```{r build_matrix_r, eval=FALSE}
+# Script to initialize the empty extraction matrix in R
+library(tibble)
+library(dplyr)
+library(readr)
+
+# Define codebook variable structure
+extraction_schema <- tibble(
+  study_id = character(),
+  first_author = character(),
+  pub_year = integer(),
+  article_title = character(),
+  country_context = character(),
+  admin_scale = character(),
+  study_design = character(),
+  data_source = character(),
+  sample_size = character(),
+  icd_version = character(),
+  gc_tier_level = character(),
+  gc_scope = character(),
+  specific_icd_codes = character(),
+  method_family = character(),
+  math_formulation = character(),
+  conditioning_vars = character(),
+  validation_strategy = character(),
+  epidemiologic_impact = character(),
+  cov_preservation = character(),
+  aggregation_bias = character(),
+  mrl_index = integer(),
+  risk_of_bias = character(),
+  reviewer_notes = character(),
+  extraction_status = character()
+)
+
+# Export empty schema for blinded reviewer charting
+write_csv(extraction_schema, "empty_data_extraction_matrix_jbi_v2.csv")
+
+cat("Blank JBI Extraction Matrix initialized with", ncol(extraction_schema), "standardized fields.\n")
+```

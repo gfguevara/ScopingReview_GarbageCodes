@@ -1,0 +1,90 @@
+---
+title: "Appendix: PRISMA-ScR Checklist and Protocol Reporting Audit"
+output:
+  pdf_document:
+    toc: false
+    number_sections: true
+    latex_engine: pdflatex
+  html_document:
+    toc: true
+    toc_depth: 3
+    theme: readable
+geometry: "left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm"
+header-includes:
+  - \usepackage{fvextra}
+  - \fvset{breaklines=true}
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{microtype}
+---
+
+```{css, echo=FALSE}
+pre, code {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+table {
+  width: 100% !important;
+  font-size: 11px !important;
+}
+th, td {
+  padding: 6px !important;
+  vertical-align: top !important;
+}
+```
+
+# Protocol Identification & Scope
+
+- **Review Title:** Quantitative Methodologies for the Redistribution and Correction of "Garbage Codes" in Population Mortality Registries and Their Applicability to Individual-Level Microsimulation: A Scoping Review
+- **Document Designation:** PRISMA-ScR Checklist and Protocol Compliance Audit
+- **Methodological Frameworks:** Joanna Briggs Institute (JBI, 2024 update) Scoping Review Guidelines & PRISMA Extension for Scoping Reviews (PRISMA-ScR; Tricco et al., 2018)
+- **Open Science Preregistration:** Open Science Framework (OSF Registries)
+- **Geographical Scope:** Global (all countries and territories across high-, middle-, and low-income economies; no geographic restrictions applied)
+- **Temporal Horizon:** Comprehensive / Inception to Present (1946–2026; unconstrained)
+
+---
+
+# Operational PRISMA-ScR Reporting Audit Table
+
+The table below maps the 22 reporting items of the PRISMA-ScR checklist (Tricco et al., 2018) against the a priori methodological protocol and OSF preregistration. For items pertaining to post-search analytical results (Items 14–21), the planned reporting strategy is pre-specified.
+
+| Section / Topic | Item # | PRISMA-ScR Checklist Item | Protocol Section / Location | Compliance Status & Implementation Details |
+|:---|:---:|:---|:---|:---|
+| **TITLE** | | | | |
+| Title | 1 | Identify the report as a scoping review. | Title & Header | **Fully Addressed.** Subtitle explicitly includes ": A Scoping Review" in accordance with JBI and PRISMA-ScR requirements. |
+| **ABSTRACT** | | | | |
+| Structured Summary | 2 | Provide a structured summary with background, objectives, eligibility, sources, charting, results, and conclusions. | Abstract Section (Protocol) | **Fully Addressed.** Structured according to JBI 2024 format (Objective, Introduction, Inclusion Criteria, Methods). |
+| **INTRODUCTION** | | | | |
+| Rationale | 3 | Describe the rationale for the review in the context of what is already known. | Introduction | **Fully Addressed.** Explains CRVS limitations, GBD 4-tier garbage code hierarchy, impact on mortality distortion, and the translational gap to microsimulation. |
+| Objectives | 4 | Provide an explicit statement of questions being addressed with reference to PCC. | Objectives & Review Questions | **Fully Addressed.** Formulated under the JBI PCC framework (Population: CRVS/mortality registries; Concept: quantitative redistribution algorithms; Context: global/microsimulation transferability). |
+| **METHODS** | | | | |
+| Protocol and Registration | 5 | Indicate if a protocol exists, where it can be accessed (e.g., URL), and registration details. | Methods: Protocol & OSF Registration | **Fully Addressed.** Protocol preregistered a priori on Open Science Framework (OSF) with frozen codebook and extraction matrix. |
+| Eligibility Criteria | 6 | Specify characteristics used to decide eligibility, with rationale (PCC bounds, language, date). | Eligibility Criteria | **Fully Addressed.** Pre-specifies PCC criteria. Global coverage (no geographic exclusion), unconstrained date range (1946–2026), English, Spanish, and Portuguese literature. |
+| Information Sources | 7 | Describe all information sources in the search and date last searched. | Information Sources | **Fully Addressed.** Six electronic databases (PubMed/MEDLINE, Embase, Scopus, Web of Science, SciELO, LILACS) plus institutional gray literature (WHO, IHME, Bloomberg Data for Health). |
+| Search | 8 | Present the full electronic search strategy for at least 1 database, including limits. | Appendix I & Appendix II (PRISMA-S) | **Fully Addressed.** Appendix I presents the full PubMed/MEDLINE query with MeSH terms, free-text keywords, Boolean operators, and reproducible R code (`rentrez`). |
+| Selection of Sources | 9 | State the process for selecting sources (screening, eligibility, deduplication). | Study Selection & Screening Protocol | **Fully Addressed.** Automated deduplication in R (`synthesisr`), double-blind independent screening in `revtools`, pilot inter-rater calibration (Cohen's $\kappa \ge 0.80$), and hierarchical exclusion tree. |
+| Data Charting Process | 10 | Describe the methods of charting data (e.g., calibrated forms, independent extractors). | Data Charting & Extraction | **Fully Addressed.** Double-blind independent data extraction using standardized extraction matrix (`data_extraction_matrix-v2.xlsx`) with discrepancy arbitration. |
+| Data Items | 11 | List and define all data variables to be extracted. | Appendix IV: Extraction Matrix Codebook | **Fully Addressed.** Operational definitions provided for 24 standardized variables across 7 analytic dimensions, including mathematical formulas and conditioning variables. |
+| Critical Appraisal | 12 | If done, describe methods used for critical appraisal of individual sources of evidence. | Critical Appraisal | **Fully Addressed.** Critical appraisal is optional in scoping reviews; protocol incorporates a qualitative methodological rigor and reporting transparency check. |
+| Synthesis of Results | 13 | Describe the methods of handling and summarizing the charted data. | Data Analysis & Synthesis | **Fully Addressed.** Descriptive quantitative aggregation, algorithmic taxonomic mapping (6 redistribution families), narrative thematic synthesis, and MRL scoring. |
+| **RESULTS** | | | | |
+| Selection of Sources | 14 | Report numbers of sources screened, assessed for eligibility, and included, with reasons. | Results: PRISMA-ScR Flow Diagram | **Pre-specified.** Will be presented via an automated PRISMA 2020 flow diagram generated in R (`PRISMAstatement` / `metagear`) with explicit counts at each stage. |
+| Characteristics of Sources | 15 | Present characteristics for which data were charted and summary information for each source. | Results: Summary Table | **Pre-specified.** Full characteristics table charting author, country, data source, ICD revision, sample size, and algorithm family across all included studies. |
+| Critical Appraisal | 16 | If done, present data on critical appraisal of included sources. | Results: Methodological Rigor | **Pre-specified.** Tabulated reporting of methodological limitations, unvalidated assumptions, and validation gold standards reported in the literature. |
+| Results of Sources | 17 | For each source, present relevant data charted that relate to review questions. | Results: Evidence Synthesis Tables | **Pre-specified.** Disaggregated reporting of mathematical formulations, baseline vs redistributed mortality fractions, and covariance preservation. |
+| Synthesis of Results | 18 | Summarize and/or present charted data as a map, diagram, or narrative. | Results: Synthesis & Heatmaps | **Pre-specified.** Narrative synthesis accompanied by algorithmic heatmaps (R `ggplot2`) and bipartite network graphs (R `igraph`) linking garbage codes to algorithms and MRL levels. |
+| **DISCUSSION** | | | | |
+| Summary of Evidence | 19 | Summarize main findings linking to review questions; consider relevance to groups. | Discussion: Synthesis of Findings | **Pre-specified.** Synthesizes the state-of-the-art of redistribution algorithms, highlighting strengths, computational requirements, and policy relevance. |
+| Limitations | 20 | Discuss the limitations of the scoping review process. | Discussion: Study Limitations | **Pre-specified.** Will evaluate potential search noise, database indexing biases, lack of uniform gold standards across mortality registries, and gray literature constraints. |
+| Conclusions | 21 | Provide an overall interpretation of the results in relation to objectives and future research. | Conclusions | **Pre-specified.** Formulates strategic recommendations for mortality registry strengthening, open-source algorithm dissemination, and individual-level microsimulation readiness. |
+| **FUNDING** | | | | |
+| Funding | 22 | Describe sources of funding for the review and the role of the funders. | Funding & Support Information | **Fully Addressed.** Institutional doctoral fellowship declared; explicit statement confirming that funders have no role in study design, execution, analysis, or publication. |
+
+---
+
+# Verification and Compliance Summary
+
+1. **JBI Alignment:** The protocol adheres completely to Chapter 11 (Scoping Reviews) of the *JBI Manual for Evidence Synthesis* (2024 update).
+2. **PRISMA-ScR Extension:** 100% of applicable protocol-stage items (Items 1–13 and Item 22) are fully compliant and documented with specific operational tools and file references.
+3. **Execution Transparency:** Items 14–21 provide an unambiguous blueprint for the final review manuscript, ensuring strict separation between a priori planning and post hoc observational findings.

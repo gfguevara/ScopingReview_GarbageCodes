@@ -1,0 +1,1179 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  american,
+]{article}
+\usepackage{xcolor}
+\usepackage[top=2.54cm, bottom=2.54cm, left=2.54cm,
+right=2.54cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+% --- FORZAR DEFINICION DEL ENTORNO SHADED ---
+\usepackage{framed}
+\usepackage{xcolor}
+
+\definecolor{shadecolor}{RGB}{245, 245, 245}
+
+% Definir o redefinir Shaded y Highlighting incondicionalmente
+\makeatletter
+\providecommand{\Shaded}{}
+\renewenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+
+\providecommand{\Highlighting}{}
+\renewenvironment{Highlighting}{}{}
+\makeatother
+% --------------------------------------------
+% Tablas en vertical, ajustadas al ancho del texto
+\usepackage{etoolbox}
+\usepackage{fvextra}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\setlength{\emergencystretch}{3em}
+\AtBeginEnvironment{longtable}{\footnotesize}
+% Bloques de codigo con salto de linea
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breaksymbolleft={},commandchars=\\\{\},fontsize=\footnotesize}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breaksymbolleft={},fontsize=\footnotesize}
+% Sin marco sombreado
+\renewenvironment{Shaded}{\par\medskip}{\par\medskip}
+% Encabezados de nivel 4 como bloque
+\usepackage{titlesec}
+\titleformat{\paragraph}[block]{\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}
+\titlespacing*{\paragraph}{0pt}{1.5ex plus .2ex}{0.8ex}
+% Definición requerida para bloques de código sombreados de Pandoc
+\usepackage{framed}
+\usepackage{xcolor}
+
+\makeatletter
+\@ifundefined{Shaded}{
+  \definecolor{shadecolor}{RGB}{248,248,248}
+  \newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+}{}
+\@ifundefined{Highlighting}{
+  \newenvironment{Highlighting}{}{}
+}{}
+\makeatother
+% --- AJUSTE DE MÁRGENES Y AUTORES MULTILÍNEA ---
+\usepackage{geometry}
+\geometry{top=2.54cm, bottom=2.54cm, left=2.54cm, right=2.54cm}
+
+% Permite que la lista de autores salte de línea y no se desborde
+\usepackage{authblk}
+\renewcommand\Authfont{\fontsize{11}{14}\selectfont\bfseries}
+\renewcommand\Affilfont{\fontsize{9}{12}\selectfont\normalfont\itshape}
+\setlength{\affilsep}{0.8em}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Quantitative Methodologies for the Redistribution and Correction of ``Garbage Codes'' in Population Mortality Registries and Their Applicability to Individual-Level Microsimulation: A Scoping Review.},
+  pdfauthor={Giovanni F. Guevara1,2,*, David A. Tejada3, Hazel C. García3, Cesar M. Gavidia3, Mirna E. Meléndez3, Kevin A. Siliézar2, Alejandra E. Rivas2},
+  pdflang={en-US},
+  pdfkeywords={Health information systems, Causes of death, Vital
+statistics, Data quality, Machine learning algorithms, Proportional
+redistribution, Computer simulation},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Quantitative Methodologies for the Redistribution and Correction
+of ``Garbage Codes'' in Population Mortality Registries and Their
+Applicability to Individual-Level Microsimulation: A Scoping Review.}
+\author{Giovanni F. Guevara\textsuperscript{1,2,*},
+David A. Tejada\textsuperscript{3}, Hazel C. García\textsuperscript{3},
+Cesar M. Gavidia\textsuperscript{3},
+Mirna E. Meléndez\textsuperscript{3},
+Kevin A. Siliézar\textsuperscript{2},
+Alejandra E. Rivas\textsuperscript{2}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begingroup\footnotesize
+
+\textsuperscript{1}
+PhD Program in Translational Specialistic Medicine `G.B. Morgagni', Department of Cardiac, Thoracic, Vascular Sciences and Public Health, University of Padua, Padua, Italy.\\
+\textsuperscript{2}
+Faculty of Health Sciences / Research Institute, Universidad Dr.~José Matías Delgado, Antiguo Cuscatlán, El Salvador.\\
+\textsuperscript{3}
+National Institute of Health of El Salvador (INS), San Salvador, El Salvador.\\
+\textsuperscript{*}
+Corresponding author: Giovanni F. Guevara (giovannifrancisco.guevaravasquez@phd.unipd.it).
+
+\endgroup
+
+\textbf{Abstract}
+
+\textbf{Objective:} To map quantitative methodologies for identifying,
+cleaning, and redistributing mortality ``garbage codes'', evaluate their
+feasibility for parameterizing individual-level health microsimulations,
+and formulate a translational framework for mathematical modeling.
+
+\textbf{Introduction:} Garbage codes represent ambiguous, intermediate,
+or biologically implausible ICD causes of death. Most redistribution
+algorithms operate on aggregated data under missing-at-random
+assumptions. How these macro-level corrections transfer to calibrate
+stochastic, individual-level microsimulations and agent-based models
+remains unmapped.
+
+\textbf{Inclusion criteria:}
+
+\begin{itemize}
+\item
+  Population: Studies using population-based mortality records (civil
+  registration and vital statistics); hospital and clinical registries
+  are excluded.
+\item
+  Concept: Quantitative algorithms (proportional redistribution,
+  multiple causes of death, Bayesian modeling, record linkage, matching,
+  or machine learning) that reclassify garbage codes. Purely descriptive
+  assessments and under-registration adjustments are excluded.
+\item
+  Context: Any mortality reporting setting globally, focusing on
+  analytical feasibility for disaggregation or transferability to
+  parameterize individual-level disease simulation models. Peer-reviewed
+  and institutional grey literature in English, Spanish, or Portuguese
+  are eligible.
+\end{itemize}
+
+\textbf{Methods:} Following JBI scoping review methodology and
+PRISMA-ScR (registered in OSF), six bibliographic databases
+(PubMed/MEDLINE, Embase, Scopus, Web of Science, LILACS and SciELO) and
+grey literature will be searched. Using R-based tools (revtools), two
+reviewers will independently screen records and extract data across six
+dimensions: study metadata, health system context, mortality data
+characteristics, garbage code typology, correction methodology, and
+microsimulation applicability. Findings will be synthesized through
+thematic narrative synthesis, evidence tables, method-by-ICD heatmaps,
+and conceptual flow networks linking vital statistics to simulation
+parameterization.
+
+\textbf{Keywords:} health information systems; causes of death; vital
+statistics; International Classification of Diseases; data accuracy;
+machine learning; algorithms; computer simulation.
+
+\section{Introduction}\label{introduction}
+
+Mortality statistics derived from Civil Registration and Vital
+Statistics (CRVS) systems serve as the bedrock of global epidemiological
+surveillance, health technology assessment, and health policy
+planning\textsuperscript{\citeproc{ref-abouzahr2015}{1}--\citeproc{ref-setel2007}{3}}.
+However, despite decades of global advocacy, the analytical utility and
+international comparability of these databases are frequently undermined
+by persistent deficiencies in the medical certification of causes of
+death\textsuperscript{\citeproc{ref-hart2020}{4},\citeproc{ref-miki2018}{5}}.
+A critical challenge is the assignment of deaths to ``garbage codes''
+(GCs)---a nosological concept introduced by Murray and Lopez in the 1990
+Global Burden of Disease (GBD)
+study\textsuperscript{\citeproc{ref-murray1996}{6}} and subsequently
+expanded by Naghavi et
+al.\textsuperscript{\citeproc{ref-naghavi2010}{7},\citeproc{ref-naghavi2020}{8}}.
+These codes encompass International Classification of Diseases (ICD-9,
+ICD-10, or ICD-11) categories that represent ambiguous conditions,
+non-specific signs and symptoms (e.g., Chapter XVIII of ICD-10/ICD-11),
+intermediate mechanisms of dying (e.g., septicemia, cardiac arrest,
+heart failure), or unspecified anatomical sites within broader disease
+classes\textsuperscript{\citeproc{ref-naghavi2010}{7},\citeproc{ref-johnson2021}{9}}.
+The World Health Organization (WHO) explicitly establishes that such
+uninformative diagnoses cannot and should not be selected as the
+underlying cause of death
+(UCoD)\textsuperscript{\citeproc{ref-oms2013}{10},\citeproc{ref-oms2022}{11}}.
+
+To standardize the empirical assessment of data quality, garbage codes
+are systematically classified into four hierarchical severity levels
+based on their degree of specificity and potential to misguide public
+health
+policy\textsuperscript{\citeproc{ref-naghavi2020}{8},\citeproc{ref-johnson2021}{9},\citeproc{ref-iburg2020}{12}}.
+Level 1 codes are the least specific, encompassing broad diagnostic
+categories (e.g., severe sepsis or ill-defined symptoms) that could
+plausibly be redistributed across the three top-level GBD groups:
+communicable, maternal, neonatal, and nutritional disorders;
+non-communicable diseases; or injuries. Levels 2 through 4 represent
+increasing, yet still insufficient, degrees of diagnostic
+detail---ranging from intermediate causes confined to a single broad
+group (Level 2) to unspecified sites within organ-specific families
+(Level 3) and unclassified subtypes within a single clinical condition,
+such as unspecified stroke (Level
+4)\textsuperscript{\citeproc{ref-iburg2020}{12},\citeproc{ref-franca2020}{13}}.
+Prioritizing redistribution algorithms targeting ``major'' garbage codes
+(Levels 1 and 2) is essential, as these misclassifications introduce the
+greatest distortion into national epidemiological
+profiles\textsuperscript{\citeproc{ref-naghavi2020}{8},\citeproc{ref-johnson2021}{9}}.
+
+The prevalence of garbage codes in official registries severely obscures
+population health trends, leading to substantial underestimations of
+critical chronic conditions, most notably ischemic heart
+disease\textsuperscript{\citeproc{ref-ahern2011}{14}} and specific
+malignancies\textsuperscript{\citeproc{ref-hart2020}{4},\citeproc{ref-bigoni2021}{15},\citeproc{ref-dearaujo2026}{16}}.
+To mitigate these systematic biases, a wide spectrum of analytical
+correction frameworks has emerged over the past two decades. These
+methodologies range from Ledermann-type subnational regression
+modeling\textsuperscript{\citeproc{ref-grigoriev2025}{17}} to
+traditional age- and sex-stratified proportional
+reallocation\textsuperscript{\citeproc{ref-johnson2021}{9}} to
+multi-cause regression frameworks utilizing multiple causes of death
+(MCoD)
+data\textsuperscript{\citeproc{ref-foreman2016}{18},\citeproc{ref-fihel2021}{19}}.
+More recently, advanced data integration frameworks have incorporated
+deterministic or probabilistic record linkage with clinical and hospital
+discharge
+databases\textsuperscript{\citeproc{ref-bierrenbach2019}{20},\citeproc{ref-costa2020}{21}},
+as well as non-parametric approaches such as Coarsened Exact Matching
+(CEM) and supervised machine learning
+architectures\textsuperscript{\citeproc{ref-ng2020}{22}--\citeproc{ref-zhang2025}{25}}.
+Prior to algorithmic correction, baseline data reliability is
+increasingly evaluated using standardized metrics such as the Vital
+Statistics Performance Index (VSPI) and automated audit tools like
+ANACONDA\textsuperscript{\citeproc{ref-iburg2020}{12},\citeproc{ref-mikkelsen2015}{26}}.
+
+Despite the proliferation of these algorithmic frameworks spearheaded by
+international
+bodies\textsuperscript{\citeproc{ref-johnson2021}{9},\citeproc{ref-scohy2025}{27}},
+the extant literature remains fragmented. Most empirical applications
+focus narrowly on isolated disease entities or localized municipal
+jurisdictions\textsuperscript{\citeproc{ref-ng2020}{22},\citeproc{ref-zhang2025}{25},\citeproc{ref-liu2022}{28}}.
+Consequently, there is an absence of systematic mapping that
+consolidates the underlying mathematical assumptions, required data
+architectures, and trade-offs among competing algorithmic
+families\textsuperscript{\citeproc{ref-scohy2025}{27},\citeproc{ref-devleesschauwer2022}{29}}.
+
+Crucially, this methodological gap becomes a major barrier when
+transitioning from aggregate demographic estimates to stochastic,
+individual-level computational
+models\textsuperscript{\citeproc{ref-chrysanthopoulou2021}{30}}. While
+macro-level demographic adjustments frequently assume that diagnostic
+misclassification occurs at random across populations, real-world vital
+registries demonstrate that garbage codes are concentrated
+disproportionately in vulnerable populations, elderly cohorts, and
+socioeconomically deprived
+settings\textsuperscript{\citeproc{ref-iburg2020}{12},\citeproc{ref-morais2023}{31}}.
+Stochastic microsimulations and agent-based models require highly
+disaggregated baseline transition probability matrices. Directly
+applying unadjusted macro-level proportions into individual-level
+simulation architectures risks compounding classification errors and
+propagating structural biases into simulated life trajectories. A
+rigorous evidence synthesis is therefore urgently required to assess
+whether and how macro-level correction algorithms can be adapted or
+transferred into micro-level simulation environments.
+
+A preliminary search of MEDLINE, the Cochrane Database of Systematic
+Reviews, PROSPERO, Open Science Framework (OSF) Registries, and
+\emph{JBI Evidence Synthesis} was conducted, and no currently underway
+or existing systematic or scoping reviews on this specific topic were
+identified.
+
+Therefore, this scoping review aims to systematically map and synthesize
+the evidence on quantitative methodologies used to identify, clean, and
+redistribute garbage codes in population-based mortality records,
+evaluate their analytical feasibility and transferability for
+parameterizing individual-level health microsimulations and agent-based
+models, and establish a translational conceptual framework to guide
+future public health mathematical modeling.
+
+\subsection{Review questions}\label{review-questions}
+
+To achieve the overarching objective of this scoping review, the inquiry
+is guided by one primary review question formulated through the
+Population, Concept, and Context (PCC) framework:
+
+What quantitative methodologies are documented in the literature to
+identify, clean, and redistribute garbage codes in population-based
+mortality registries, and what is their analytical feasibility and
+transferability for parameterizing individual-level health
+microsimulations and agent-based models?
+
+To comprehensively operationalize this overarching inquiry, the review
+will address the following four specific sub-questions:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Methodological spectrum (Concept):} What analytical
+  methodologies (traditional demographic adjustments, proportional
+  reallocation, multi-cause regression modeling, empirical/Bayesian
+  frameworks, record linkage, or supervised machine learning) have been
+  developed and implemented to correct and redistribute ``garbage
+  codes'' in mortality databases?
+\item
+  \textbf{Nosological typology and target causes (Concept /
+  Population):} What specific types, hierarchical levels (GBD Levels
+  1--4), and nosological categories of garbage codes (e.g.,
+  ICD-10/ICD-11 Chapter XVIII ill-defined signs and symptoms,
+  intermediate conditions, or immediate modes of dying) are targeted by
+  each identified redistribution methodology?
+\item
+  \textbf{Computational applicability for simulation (Context):} What is
+  the documented level of technical applicability, algorithmic
+  readiness, and data structure compatibility of these correction
+  methods for calibrating and validating stochastic individual-level
+  health microsimulations and agent-based models?
+\item
+  \textbf{Macro-to-micro transferability (Context / Methodological
+  challenges):} What are the central mathematical assumptions (e.g.,
+  missing-at-random vs.~non-ignorable misclassification), structural
+  limitations, and analytical trade-offs reported when adapting or
+  disaggregating population-level (macro) correction algorithms into
+  individual-level (micro) transition probability matrices?
+\end{enumerate}
+
+\section{Eligibility criteria}\label{eligibility-criteria}
+
+\subsection{Participants}\label{participants}
+
+This scoping review will consider studies utilizing population-based
+mortality datasets, vital statistics systems, official national or
+subnational health statistics registries, or Civil Registration and
+Vital Statistics (CRVS) databases. The target population encompasses all
+deceased human individuals documented within these registries, without
+restrictions regarding age groups (including neonatal, infant, child,
+adult, and geriatric mortality) or sex and gender.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Exclusion criteria:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Studies restricted exclusively to hyper-specific clinical cohorts,
+    clinical trial populations, or specialized in-hospital registries
+    (e.g., in-hospital case series evaluating acute coronary syndromes,
+    intensive care unit cohorts, or post-surgical registries) that do
+    not utilize, reflect, or intend to correct general population-based
+    vital statistics systems.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Concept}\label{concept}
+
+The core concept of this review encompasses quantitative, analytical,
+and computational methodologies designed to identify, clean, reclassify,
+or redistribute ``garbage codes'' or ill-defined causes of death in
+mortality registries. ``Garbage codes'' are defined in accordance with
+the World Health Organization (WHO) and Global Burden of Disease (GBD)
+frameworks as International Classification of Diseases (ICD-9, ICD-10,
+or ICD-11) codes representing ambiguous conditions, non-specific
+symptoms and signs (such as Chapter XVIII of ICD-10/ICD-11),
+intermediate or immediate mechanisms of dying (e.g., cardiac arrest,
+heart failure, septicemia), or unspecified sites within broad disease
+categories.
+
+Eligible methodologies will include, but are not limited to:
+
+\begin{itemize}
+\item
+  \textbf{Traditional demographic and statistical techniques:}
+  Proportional redistribution (simple, fixed, or stratified by age, sex,
+  and region), fractional reallocation algorithms, and indirect
+  demographic adjustments.
+\item
+  \textbf{Advanced statistical and multi-cause modeling:} Multiple
+  imputation algorithms, spatial and spatiotemporal regression
+  frameworks, multinomial logistic models, and empirical or hierarchical
+  Bayesian algorithms (e.g., Cause of Death Ensemble model {[}CODEm{]}
+  or CoDCorrect).
+\item
+  \textbf{Record linkage approaches:} Deterministic or probabilistic
+  algorithms linking mortality microdata with complementary health
+  information systems (such as hospital discharge registries, disease
+  surveillance networks, forensic reports, or automated verbal
+  autopsies).
+\item
+  \textbf{Machine learning and data mining:} Supervised algorithms
+  (decision trees, Random Forest, Gradient Boosting, artificial neural
+  networks) and non-parametric approaches (e.g., Coarsened Exact
+  Matching {[}CEM{]}) applied to predict underlying causes of death.
+\item
+  \textbf{Exclusion criteria:}
+
+  \begin{itemize}
+  \item
+    Purely descriptive evaluations of mortality data quality (such as
+    studies calculating isolated completeness percentages or reporting
+    garbage code frequencies) that do not evaluate, propose, or
+    implement an active quantitative algorithm for correction or
+    redistribution.
+  \item
+    Studies focusing exclusively on correcting numerical
+    under-registration (the missing volume of unregistered deaths),
+    unless the analytical framework integrates cause-of-death
+    redistribution packages.
+  \item
+    Research employing machine learning or statistical modeling
+    exclusively for patient-level clinical prognosis, individual risk
+    prediction, or survival forecasting without the explicit aim of
+    reallocating or redistributing non-specific mortality codes.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Context}\label{context}
+
+To ensure an unbiased mapping of the global methodological landscape,
+this review encompasses any mortality reporting setting globally, across
+both high-income countries (HICs) and low- and middle-income countries
+(LMICs). The operational context considers health information systems
+characterized by varying levels of data completeness, diagnostic
+capacity, and medical certification accuracy.
+
+The analytical focus of this context centers on assessing the
+feasibility, technical assumptions, and transferability of these
+redistribution methodologies to inform and parameterize individual-level
+health microsimulations and stochastic agent-based models.
+
+\begin{itemize}
+\item
+  \textbf{Inclusion criteria:}
+
+  \begin{itemize}
+  \item
+    Studies situated in any civil registration, vital statistics, or
+    sample mortality surveillance system, ranging from well-resourced
+    CRVS infrastructures to fragmented or data-scarce settings.
+  \item
+    Studies describing, developing, or evaluating redistribution
+    algorithms at either the aggregate population level (macro) or the
+    individual record level (micro), provided they present sufficient
+    detail regarding mathematical assumptions, classification rules, or
+    data structures to evaluate their analytical transferability toward
+    individual-level disease modeling platforms.
+  \end{itemize}
+\item
+  \textbf{Exclusion criteria:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Studies reporting mortality data adjustments that omit the
+    underlying mathematical formulation, algorithm, or data structure
+    required to evaluate its analytical behavior or computational
+    transferability.
+  \end{itemize}
+\end{itemize}
+
+\subsection{Types of sources}\label{types-of-sources}
+
+This scoping review will consider a broad range of quantitative and
+analytical study designs. Eligible designs include experimental and
+quasi-experimental studies (before-and-after studies evaluating training
+or certification interventions), analytical observational studies
+(prospective and retrospective cohort studies, analytical
+cross-sectional designs, and secondary analyses of population
+registries), and descriptive observational studies focusing on
+methodological validation. In addition, existing systematic and scoping
+reviews evaluating cause-of-death data quality and redistribution
+methods will be considered to identify relevant primary literature
+through reference chaining. Methodological treatises, academic
+dissertations, and peer-reviewed technical reports will also be
+eligible. Purely qualitative studies (e.g., phenomenological or
+ethnographic inquiries) and narrative text or opinion papers lacking
+mathematical, statistical, or algorithmic content will be excluded.
+
+Authoritative institutional grey literature---including technical
+guidelines, working papers, and official reports from international and
+regional health bodies (the World Health Organization {[}WHO{]}, the Pan
+American Health Organization {[}PAHO{]}, and the Institute for Health
+Metrics and Evaluation {[}IHME{]})---will be considered for inclusion.
+
+\begin{itemize}
+\item
+  \textbf{Timeframe:} Literature published from inception to the
+  present, ensuring the capture of foundational demographic adjustments
+  (such as subnational regressions and classical GBD algorithms)
+  alongside modern machine learning developments.
+\item
+  \textbf{Languages:} Peer-reviewed articles and institutional reports
+  published in English, Spanish, and Portuguese will be included,
+  reflecting the substantial methodological literature generated in
+  Latin America (notably from Brazil's mortality surveillance
+  initiatives).
+\end{itemize}
+
+\section{Methods}\label{methods}
+
+The proposed scoping review will be conducted in accordance with the JBI
+methodology for scoping
+reviews\textsuperscript{\citeproc{ref-pollock2024}{32}}. The protocol
+was registered a priori on the Open Science Framework
+\href{https://osf.io/374tm}{osf.io/374tm}.
+
+\subsection{Search strategy}\label{search-strategy}
+
+The search strategy will aim to locate both published and unpublished
+(grey) literature across the entire available historical continuum,
+capturing foundational demographic adjustments alongside contemporary
+machine learning developments.
+
+A three-step search strategy will be utilized: 1. \textbf{Initial
+search:} An initial limited search of MEDLINE (via PubMed) was
+undertaken to analyze text words in titles, abstracts, Medical Subject
+Headings (MeSH), and author-supplied keywords of relevant articles. 2.
+\textbf{Full search strategy:} A comprehensive search strategy was
+developed using these identified terms and index descriptors, then
+adapted for each database's syntax and thesaurus (see Appendix I for the
+full PubMed/MEDLINE search strategy). Electronic databases to be
+searched from inception to the present include: PubMed/MEDLINE (National
+Library of Medicine), Embase (Elsevier), Scopus (Elsevier), Web of
+Science Core Collection (Clarivate), LILACS (BIREME/PAHO/WHO), and
+SciELO (FAPESP/BIREME). Studies published in English, Spanish, and
+Portuguese will be included. 3. \textbf{Reference list screening:} The
+reference lists of all included evidence sources and relevant
+methodological reviews will be screened for additional primary studies.
+
+Unpublished and institutional grey literature will be searched through
+targeted exploration of key health authorities---including the World
+Health Organization (WHO), Pan American Health Organization (PAHO),
+Institute for Health Metrics and Evaluation (IHME), as well as official
+repositories of national ministries of health, national statistical
+institutes (NSIs), and specialized repositories (CADTH Grey Matters,
+BASE, and OpenGrey). Open web searches via Google Scholar will be
+systematized using Publish or Perish software. In adherence to PRISMA-S
+guidelines, search strings, platforms, dates, and hit counts will be
+logged in an audit tracking table.
+
+\subsection{Study/source of evidence
+selection}\label{studysource-of-evidence-selection}
+
+Following the search, all identified citations will be collated and
+uploaded into the R statistical computing environment (version 4.5.1; R
+Core Team, Vienna, Austria). Deduplication will be conducted
+programmatically using the \emph{synthesisr}
+package\textsuperscript{\citeproc{ref-westgate2024}{33}} via fuzzy
+string-matching algorithms, supplemented by manual verification of edge
+cases.
+
+Following a pilot test on a random sample of 50 records to calibrate
+inter-rater consistency, titles and abstracts will be screened
+independently in duplicate by two reviewers against the eligibility
+criteria using the \emph{revtools} package (version 0.4.1; Westgate),
+supported by Latent Dirichlet Allocation (LDA) topic modeling strictly
+as an unsupervised decision-support tool.
+
+Potentially relevant sources will be retrieved in full text and
+evaluated in detail against the inclusion criteria by two independent
+reviewers. Reasons for exclusion of full-text sources will be recorded
+hierarchically (see Appendix IV for the dual-independent screening
+protocol, inter-rater calibration criteria, and exclusion decision tree)
+and reported in the scoping review. Any disagreements at any stage of
+the selection process will be resolved through discussion or by
+arbitration with a third reviewer. The final search will be re-run
+immediately prior to final manuscript preparation. Results of the search
+and study inclusion process will be reported in full in the final review
+and presented in a PRISMA-ScR flow diagram.
+
+\subsection{Data extraction}\label{data-extraction}
+
+Data will be extracted from included sources by two independent
+reviewers using a customized data extraction instrument developed in R
+(see Appendix V). The instrument captures variables across six core
+dimensions: (I) Study Identification and Metadata, (II) Geographic and
+Health System Context, (III) Mortality Database Characteristics, (IV)
+Garbage Code Typology and Nosology, (V) Correction and Redistribution
+Methodology, and (VI) Microsimulation Applicability and Transferability.
+
+The draft extraction tool will be piloted with a random sample of three
+included studies to ensure clarity and variable granularity; any
+resulting modifications will be detailed in the final review.
+Discrepancies between reviewers will be resolved through consensus or a
+third reviewer. If appropriate, authors of papers will be contacted to
+request missing data or technical clarifications where required.
+
+In accordance with JBI scoping review methodology, formal critical
+appraisal of individual sources of evidence will not be conducted, as
+the objective is to map and synthesize the spectrum of existing
+quantitative methodologies rather than to evaluate study-level risk of
+bias.
+
+\subsection{Data analysis and
+presentation}\label{data-analysis-and-presentation}
+
+The charted data will be synthesized and presented to directly address
+the primary review objective and four sub-questions, utilizing R for all
+data manipulation and visualization.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Descriptive quantitative summary:} Absolute frequencies and
+  percentages will characterize the literature across publication
+  timelines, geographic distribution (by World Bank income level), ICD
+  frameworks utilized, garbage code typologies (GBD Levels 1--4), and
+  algorithmic families.
+\item
+  \textbf{Thematic narrative synthesis:} A narrative synthesis will
+  accompany the charted results, structured around three thematic axes:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \emph{Status and burden of garbage codes:} Prevalence and diagnostic
+    patterns across varying levels of civil registration completeness
+    and social deprivation.
+  \item
+    \emph{Methodological spectrum and mathematical assumptions:}
+    Comparative appraisal of computational complexity, infrastructure
+    requirements, and treatment of misclassification assumptions (e.g.,
+    missing-at-random vs.~non-ignorable misclassification).
+  \item
+    \emph{Transferability to microsimulation and disease modeling:}
+    Feasibility of adapting population-level algorithms into stochastic
+    individual transition probabilities, highlighting implications for
+    baseline chronic disease modeling.
+  \end{itemize}
+\item
+  \textbf{Data mapping and visual displays:} Results will be mapped
+  using \emph{ggplot2} (version 3.5.0; Posit Software, PBC) and
+  \emph{igraph} (version 2.0.0; Csardi \& Nepusz), including structured
+  evidence tables cross-referencing methods against data prerequisites,
+  two-dimensional matrix heatmaps linking analytical techniques with ICD
+  chapters, and conceptual flow networks illustrating the translation
+  pathway from vital statistics to simulation parameterization.
+\end{enumerate}
+
+\section{Ethics and dissemination}\label{ethics-and-dissemination}
+
+Ethical approval is not required for this scoping review protocol, as
+the methodology involves the collection, synthesis, and secondary
+analysis of publicly available literature, published studies, and
+open-source documentation, with no direct contact with human
+participants or identifiable private data. The findings will be
+disseminated through peer-reviewed publication and academic
+presentations
+
+\section{Availability of data and
+materials}\label{availability-of-data-and-materials}
+
+All datasets generated or analyzed during this study are included in
+this published protocol and its supplementary information files. The
+complete R scripts, customized search syntaxes, and electronic data
+charting instruments are publicly accessible via the Open Science
+Framework (OSF) repository \href{https://osf.io/374tm}{osf.io/374tm}.
+Any additional customized scripts, codebooks, or intermediate extraction
+matrices are available from the corresponding author upon reasonable
+request.
+
+\section{Competing interests}\label{competing-interests}
+
+The authors declare that they have no competing interests. This scoping
+review was conducted solely for academic, educational, and
+methodological research purposes, with no commercial, financial,
+corporate, or industrial support that could be construed as a potential
+conflict of interest.
+
+\section{Acknowledgements}\label{acknowledgements}
+
+The authors expresses sincere gratitude to Dr.~Giulia Lorenzoni and
+Prof.~Dario Gregori (Unit of Biostatistics, Epidemiology and Public
+Health, Department of Cardiac, Thoracic, Vascular Sciences and Public
+Health, University of Padova, Italy) for their intellectual guidance,
+mentorship, and invaluable methodological supervision throughout the
+conceptualization and development of this doctoral scoping review
+protocol. Gratitude is also extended to Dr.~Pablo Salazar (School of
+Medicine, Universidad Dr.~José Matías Delgado, San Salvador, El
+Salvador) for his for his dedicated advisory support, insightful
+technical discussions, and critical contributions to contextualizing
+national mortality registries and health information.
+
+\section{Funding}\label{funding}
+
+This research received no specific grant from any funding agency in the
+public, commercial, or not-for-profit sectors. The study was conducted
+entirely through the academic time, institutional affiliation resources,
+and professional dedication of the authors.
+
+\section{Authors' contributions}\label{authors-contributions}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Giovanni F. Guevara:} Conceptualization, Methodology,
+  Software, Investigation, Data curation, Formal analysis, Writing --
+  original draft, Project administration, Resources.
+\item
+  \textbf{David A. Tejada:} Investigation, Methodology, Validation,
+  Writing -- review \& editing.
+\item
+  \textbf{Hazel C. García:} Conceptualization, Investigation, Data
+  curation, Writing -- review \& editing.
+\item
+  \textbf{Cesar M. Gavidia:} Investigation, Validation, Visualization,
+  Writing -- review \& editing.
+\item
+  \textbf{Mirna E. Meléndez:} Conceptualization, Methodology, Writing --
+  review \& editing.
+\item
+  \textbf{Kevin A. Siliézar:} Investigation, Writing -- review \&
+  editing.
+\item
+  \textbf{Alejandra E. Rivas:} Investigation, Writing -- review \&
+  editing.
+\end{itemize}
+
+\section{Use of Artificial Intelligence and AI-Assisted
+Technologies}\label{use-of-artificial-intelligence-and-ai-assisted-technologies}
+
+During the preparation of this scoping review protocol, the authors used
+Gemini (Google) exclusively as a writing and language-editing support
+tool to assist in translating, refining academic English syntax,
+improving textual conciseness to adhere to word-count constraints, and
+formatting document sections according to JBI guidelines. The authors
+did not use this tool to conceive the research questions, design the
+methodology, select inclusion criteria, or extract analytical
+parameters. Following its use, the authors thoroughly reviewed, edited,
+and verified all outputs against the primary literature and assume full
+responsibility for the intellectual integrity, factual accuracy, and
+content of the final manuscript.
+
+\section{Supplementary material and open science
+repository}\label{supplementary-material-and-open-science-repository}
+
+All underlying search syntaxes, programmatic R pipelines, PRISMA
+reporting checklists, screening protocols, and data extraction codebooks
+are permanently archived and openly available in the Open Science
+Framework (OSF) project repository: - \textbf{Appendix I:} Electronic
+Search Strategy (PubMed / MEDLINE API Syntax). - \textbf{Appendix II:}
+PRISMA-S Literature Search Checklist and Audit Table. - \textbf{Appendix
+III:} PRISMA-ScR Reporting Checklist. - \textbf{Appendix IV:}
+Dual-Independent Screening Protocol, Inter-Rater Calibration, and
+Exclusion Taxonomy. - \textbf{Appendix V:} Standardized Data Extraction
+Instrument, Codebook, and Microsimulation Readiness Level (MRL)
+Criteria.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section*{References}\label{references}
+\addcontentsline{toc}{section}{References}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{0}{1}
+\bibitem[\citeproctext]{ref-abouzahr2015}
+\CSLLeftMargin{1. }%
+\CSLRightInline{AbouZahr C, Savigny D de, Mikkelsen L, Setel PW, Lozano
+R, Nichols E, et al. Civil registration and vital statistics: Progress
+in the data revolution for counting and accountability. Lancet.
+2015;386:1373--85.
+doi:\href{https://doi.org/10.1016/S0140-6736(15)60173-8}{10.1016/S0140-6736(15)60173-8}}
+
+\bibitem[\citeproctext]{ref-mathers2005}
+\CSLLeftMargin{2. }%
+\CSLRightInline{Mathers CD, Ma Fat D, Inoue M, Rao C, Lopez AD. Counting
+the dead and what they died from: An assessment of the global status of
+cause of death data. Bulletin of the World Health Organization. 2005
+Mar;83(3):171--7. PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/15798840}{15798840}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2624200}{PMC2624200}.}
+
+\bibitem[\citeproctext]{ref-setel2007}
+\CSLLeftMargin{3. }%
+\CSLRightInline{Setel PW, Macfarlane SB, Szreter S, Mikkelsen L, Jha P,
+Stout S, et al. A scandal of invisibility: Making everyone count by
+counting everyone. Lancet. 2007;370:1569--77.
+doi:\href{https://doi.org/10.1016/S0140-6736(07)61307-5}{10.1016/S0140-6736(07)61307-5}}
+
+\bibitem[\citeproctext]{ref-hart2020}
+\CSLLeftMargin{4. }%
+\CSLRightInline{Hart JD, Sorchik R, Bo KS, Chowdhury HR, Gamage S, Joshi
+R, et al. Improving medical certification of cause of death: Effective
+strategies and approaches based on experiences from the {Data for Health
+Initiative}. BMC Medicine. 2020 Mar;18(1):74.
+doi:\href{https://doi.org/10.1186/s12916-020-01519-8}{10.1186/s12916-020-01519-8}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/32146900}{32146900}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7061467}{PMC7061467}.}
+
+\bibitem[\citeproctext]{ref-miki2018}
+\CSLLeftMargin{5. }%
+\CSLRightInline{Miki J, Rampatige R, Richards N, Adair T, Vargas-Herrera
+J, Gamage S, et al. Saving lives through certifying deaths: Assessing
+the impact of two interventions to improve cause of death data in
+{Perú}. BMC Public Health. 2018 Dec;18(1):1329.
+doi:\href{https://doi.org/10.1186/s12889-018-6264-1}{10.1186/s12889-018-6264-1}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/30514275}{30514275}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6280429}{PMC6280429}.}
+
+\bibitem[\citeproctext]{ref-murray1996}
+\CSLLeftMargin{6. }%
+\CSLRightInline{, editorsMurray CJL, Lopez AD. The global burden of
+disease: A comprehensive assessment of mortality and disability from
+diseases, injuries, and risk factors in 1990 and projected to 2020. Vol.
+1. Cambridge, MA: Harvard School of Public Health on behalf of the World
+Health Organization; the World Bank; 1996. (Global burden of disease and
+injury series).}
+
+\bibitem[\citeproctext]{ref-naghavi2010}
+\CSLLeftMargin{7. }%
+\CSLRightInline{Naghavi M, Makela S, Foreman K, O'Brien J, Pourmalek F,
+Lozano R, et al. Algorithms for enhancing public health utility of
+national causes-of-death data. Population Health Metrics. 2010
+May;8(1):9.
+doi:\href{https://doi.org/10.1186/1478-7954-8-9}{10.1186/1478-7954-8-9}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/20459728}{20459728}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2880320}{PMC2880320}.}
+
+\bibitem[\citeproctext]{ref-naghavi2020}
+\CSLLeftMargin{8. }%
+\CSLRightInline{Naghavi M, Richards N, Chowdhury HR, Eynstone-Hinkins J,
+França E, Hegnauer M, et al. Improving the quality of cause of death
+data for public health policy: Are all {``garbage''} codes equally
+problematic? BMC Medicine. 2020 Mar;18(1):55.
+doi:\href{https://doi.org/10.1186/s12916-020-01525-w}{10.1186/s12916-020-01525-w}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/32146899}{32146899}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7061466}{PMC7061466}.}
+
+\bibitem[\citeproctext]{ref-johnson2021}
+\CSLLeftMargin{9. }%
+\CSLRightInline{Johnson SC, Cunningham M, Dippenaar IN, Sharara F, Wool
+EE, Agesa KM, et al. Public health utility of cause of death data:
+Applying empirical algorithms to improve data quality. BMC Medical
+Informatics and Decision Making. 2021 May;21(1):175.
+doi:\href{https://doi.org/10.1186/s12911-021-01501-1}{10.1186/s12911-021-01501-1}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/34051774}{34051774}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8164227}{PMC8164227}.}
+
+\bibitem[\citeproctext]{ref-oms2013}
+\CSLLeftMargin{10. }%
+\CSLRightInline{World Health Organization. Strengthening civil
+registration and vital statistics for births, deaths and causes of
+death: Resource kit {[}Internet{]}. Geneva: World Health Organization;
+2013. Available from:
+\href{https://\%5Bsuspicious\%20link\%20removed\%5D}{{[}suspicious link
+removed{]}}}
+
+\bibitem[\citeproctext]{ref-oms2022}
+\CSLLeftMargin{11. }%
+\CSLRightInline{World Health Organization. International classification
+of diseases for mortality and morbidity statistics, eleventh revision
+({ICD-11}): Reference guide {[}Internet{]}. Geneva: World Health
+Organization; 2022. Available from: \url{https://icd.who.int/browse11}}
+
+\bibitem[\citeproctext]{ref-iburg2020}
+\CSLLeftMargin{12. }%
+\CSLRightInline{Iburg KM, Mikkelsen L, Adair T, Lopez AD. Are cause of
+death data fit for purpose? {Evidence} from 20 countries at different
+levels of socio-economic development. PLOS ONE. 2020 Aug;15(8):e0237539.
+doi:\href{https://doi.org/10.1371/journal.pone.0237539}{10.1371/journal.pone.0237539}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/32817658}{32817658}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7440058}{PMC7440058}.}
+
+\bibitem[\citeproctext]{ref-franca2020}
+\CSLLeftMargin{13. }%
+\CSLRightInline{França E, Ishitani LH, Teixeira R, Duncan BB, Marinho F,
+Naghavi M. Changes in the quality of cause-of-death statistics in
+{Brazil}: Garbage codes among registered deaths in 1996--2016.
+Population Health Metrics. 2020 Dec;18(Suppl 1):20.
+doi:\href{https://doi.org/10.1186/s12963-020-00221-4}{10.1186/s12963-020-00221-4}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/33292235}{33292235}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7724838}{PMC7724838}.}
+
+\bibitem[\citeproctext]{ref-ahern2011}
+\CSLLeftMargin{14. }%
+\CSLRightInline{Ahern RM, Lozano R, Naghavi M, Foreman K, Gakidou E,
+Murray CJL. Improving the public health utility of global cardiovascular
+mortality data: The rise of ischemic heart disease. Population Health
+Metrics. 2011 Apr;9(1):8.
+doi:\href{https://doi.org/10.1186/1478-7954-9-8}{10.1186/1478-7954-9-8}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/21489295}{21489295}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3087515}{PMC3087515}.}
+
+\bibitem[\citeproctext]{ref-bigoni2021}
+\CSLLeftMargin{15. }%
+\CSLRightInline{Bigoni A, Cunha AR da, Antunes JLF. Redistributing
+deaths by ill-defined and unspecified causes on cancer mortality in
+{Brazil}. Revista de Sa{ú}de P{ú}blica. 2021 Dec;55:106.
+doi:\href{https://doi.org/10.11606/s1518-8787.2021055003319}{10.11606/s1518-8787.2021055003319}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/34910022}{34910022}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8667825}{PMC8667825}.}
+
+\bibitem[\citeproctext]{ref-dearaujo2026}
+\CSLLeftMargin{16. }%
+\CSLRightInline{Araújo Santos Camargo JD de, Camargo SF, Souza ATB de,
+Silva CRB, Moura ML de, Antunes JLF, et al. Regional disparities in
+breast cancer mortality in {Brazil}: A spatial analysis using
+uncorrected and adjusted data, 2000--2023. Scientific Reports.
+2026;16(1):6770.
+doi:\href{https://doi.org/10.1038/s41598-026-37844-w}{10.1038/s41598-026-37844-w}}
+
+\bibitem[\citeproctext]{ref-grigoriev2025}
+\CSLLeftMargin{17. }%
+\CSLRightInline{Grigoriev P, Bonnet F, Perdrix E. Method for
+redistributing ill-defined causes of death. Population Studies.
+2025;79(1):187--97.
+doi:\href{https://doi.org/10.1080/00324728.2024.2332629}{10.1080/00324728.2024.2332629}}
+
+\bibitem[\citeproctext]{ref-foreman2016}
+\CSLLeftMargin{18. }%
+\CSLRightInline{Foreman KJ, Naghavi M, Ezzati M. Improving the
+usefulness of {US} mortality data: New methods for reclassification of
+underlying cause of death. Population Health Metrics. 2016 Apr;14(1):14.
+doi:\href{https://doi.org/10.1186/s12963-016-0082-4}{10.1186/s12963-016-0082-4}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/27127453}{27127453}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4850689}{PMC4850689}.}
+
+\bibitem[\citeproctext]{ref-fihel2021}
+\CSLLeftMargin{19. }%
+\CSLRightInline{Fihel A, Muszyńska-Spielauer M. Using multiple cause of
+death information to eliminate garbage codes. Demographic Research. 2021
+Jul;45(11):345--60.
+doi:\href{https://doi.org/10.4054/DemRes.2021.45.11}{10.4054/DemRes.2021.45.11}}
+
+\bibitem[\citeproctext]{ref-bierrenbach2019}
+\CSLLeftMargin{20. }%
+\CSLRightInline{Bierrenbach AL, Alencar GP, Martinez C, Souza MFM,
+Policena GM, França EB. Redistribution of heart failure deaths using two
+methods: Linkage of hospital records with death certificate data and
+multiple causes of death data. Cadernos de Sa{ú}de P{ú}blica. 2019
+Jun;35(5):e00135617.
+doi:\href{https://doi.org/10.1590/0102-311x00135617}{10.1590/0102-311x00135617}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/31166417}{31166417}.}
+
+\bibitem[\citeproctext]{ref-costa2020}
+\CSLLeftMargin{21. }%
+\CSLRightInline{Costa LFL, Montenegro M de MS, Rabello Neto D de L,
+Oliveira ATR de, Trindade JE de O, Adair T, et al. Estimating
+completeness of national and subnational death reporting in {Brazil}:
+Application of record linkage methods. Population Health Metrics. 2020
+Sep;18(1):22.
+doi:\href{https://doi.org/10.1186/s12963-020-00223-2}{10.1186/s12963-020-00223-2}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/32887639}{32887639}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7472403}{PMC7472403}.}
+
+\bibitem[\citeproctext]{ref-ng2020}
+\CSLLeftMargin{22. }%
+\CSLRightInline{Ng TC, Lo WC, Ku CC, Lu TH, Lin HH. Improving the use of
+mortality data in public health: A comparison of garbage code
+redistribution models. American Journal of Public Health. 2020
+Feb;110(2):222--9.
+doi:\href{https://doi.org/10.2105/AJPH.2019.305439}{10.2105/AJPH.2019.305439}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/31855478}{31855478}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6951373}{PMC6951373}.}
+
+\bibitem[\citeproctext]{ref-teixeira2023}
+\CSLLeftMargin{23. }%
+\CSLRightInline{Casaes Teixeira B, Toporcov TN, Chiaravalloti-Neto F,
+Chiavegatto Filho ADP. Spatial clusters of cancer mortality in {Brazil}:
+A machine learning modeling approach. International Journal of Public
+Health. 2023 Jul;68:1604789.
+doi:\href{https://doi.org/10.3389/ijph.2023.1604789}{10.3389/ijph.2023.1604789}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/37546351}{37546351}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10397398}{PMC10397398}.}
+
+\bibitem[\citeproctext]{ref-desouza2025}
+\CSLLeftMargin{24. }%
+\CSLRightInline{Souza ARM de, Raposo LM, Lacerda GCB de, Godoy PH.
+Stroke deaths profile and its subtypes in {Brazil}: Analysis using
+machine learning. Global Heart. 2025 Oct;20(1):85.
+doi:\href{https://doi.org/10.5334/gh.1476}{10.5334/gh.1476} PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/41050325}{41050325}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12493032}{PMC12493032}.}
+
+\bibitem[\citeproctext]{ref-zhang2025}
+\CSLLeftMargin{25. }%
+\CSLRightInline{Zhang X, Yang W, Wang J, Ai L, Chen M, Wang C, et al.
+Reallocating diabetes-related garbage codes to improve mortality
+estimates: A case study in {Weifang}, {China}. Population Health
+Metrics. 2025 Jul;23(1):38.
+doi:\href{https://doi.org/10.1186/s12963-025-00399-5}{10.1186/s12963-025-00399-5}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/40640783}{40640783}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12247368}{PMC12247368}.}
+
+\bibitem[\citeproctext]{ref-mikkelsen2015}
+\CSLLeftMargin{26. }%
+\CSLRightInline{Mikkelsen L, Phillips DE, AbouZahr C, Setel PW, Savigny
+D de, Lozano R, et al. A global assessment of civil registration and
+vital statistics systems: Monitoring data quality and progress. The
+Lancet. 2015 Oct;386(10001):1395--406.
+doi:\href{https://doi.org/10.1016/S0140-6736(15)60171-4}{10.1016/S0140-6736(15)60171-4}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/25971218}{25971218}.}
+
+\bibitem[\citeproctext]{ref-scohy2025}
+\CSLLeftMargin{27. }%
+\CSLRightInline{Scohy A, Lesnik T, Devleesschauwer B, Haneef R. The
+importance of redistribution process of ill-defined deaths in national
+mortality database. Archives of Public Health. 2025 Jul;83(1):185.
+doi:\href{https://doi.org/10.1186/s13690-025-01652-x}{10.1186/s13690-025-01652-x}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/40646646}{40646646}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12247471}{PMC12247471}.}
+
+\bibitem[\citeproctext]{ref-liu2022}
+\CSLLeftMargin{28. }%
+\CSLRightInline{Liu L, Wang X, Wang C, Ma X, Meng X, Ning B, et al. A
+study on garbage code redistribution methods in small area:
+Redistributing heart failure in two {Chinese} cities by two approaches.
+Research Square. 2022 Jan.
+doi:\href{https://doi.org/10.21203/rs.3.rs-1242825/v1}{10.21203/rs.3.rs-1242825/v1}}
+
+\bibitem[\citeproctext]{ref-devleesschauwer2022}
+\CSLLeftMargin{29. }%
+\CSLRightInline{Devleesschauwer B. 9.{Q}. {Skills} building seminar:
+{Redistribution} of ill-defined deaths: A methodological conundrum.
+European Journal of Public Health. 2022 Oct;32(Suppl 3):ckac129.618.
+doi:\href{https://doi.org/10.1093/eurpub/ckac129.618}{10.1093/eurpub/ckac129.618}
+PubMed Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9835484}{PMC9835484}.}
+
+\bibitem[\citeproctext]{ref-chrysanthopoulou2021}
+\CSLLeftMargin{30. }%
+\CSLRightInline{Chrysanthopoulou SA, Rutter CM, Gatsonis CA. Bayesian
+versus empirical calibration of microsimulation models: A comparative
+analysis. Medical Decision Making. 2021 Aug;41(6):714--26.
+doi:\href{https://doi.org/10.1177/0272989X211009161}{10.1177/0272989X211009161}}
+
+\bibitem[\citeproctext]{ref-morais2023}
+\CSLLeftMargin{31. }%
+\CSLRightInline{Zimeo Morais GA, Miraglia JL, Oliveira BZ de, Mistro S,
+Hisatugu WH, Greffin D, et al. Factors associated with the quality of
+death certification in {Brazilian} municipalities: A data-driven
+non-linear model. PLOS ONE. 2023 Aug;18(8):e0290814.
+doi:\href{https://doi.org/10.1371/journal.pone.0290814}{10.1371/journal.pone.0290814}
+PubMed PMID:
+\href{https://www.ncbi.nlm.nih.gov/pubmed/37651355}{37651355}; PubMed
+Central PMCID:
+\href{https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10470916}{PMC10470916}.}
+
+\bibitem[\citeproctext]{ref-pollock2024}
+\CSLLeftMargin{32. }%
+\CSLRightInline{Pollock D, Peters MDJ, Tricco AC, Munn Z, Jia RM,
+Alexander L, et al. Chapter 11: Scoping reviews (2024 version). In,
+editorsAromataris E, Lockwood C, Porritt K, Pilla B, Jordan Z. {JBI}
+manual for evidence synthesis {[}Internet{]}. JBI; 2024. Available from:
+\url{https://synthesismanual.jbi.global}
+doi:\href{https://doi.org/10.46658/JBIMES-24-09}{10.46658/JBIMES-24-09}}
+
+\bibitem[\citeproctext]{ref-westgate2024}
+\CSLLeftMargin{33. }%
+\CSLRightInline{Westgate MJ, Grames EM. Synthesisr: Import, assemble,
+and deduplicate bibliographic datasets {[}Internet{]}. 2024. Available
+from: \url{https://CRAN.R-project.org/package=synthesisr}}
+
+\end{CSLReferences}
+
+\end{document}

@@ -1,0 +1,5 @@
+SciELO Search (search.scielo.org). Funcionó bien (78 registros, todos pertinentes). Solo se armoniza el bloque 3 con las demás bases:
+
+("vital statistics" OR "estadisticas vitales" OR "estatisticas vitais" OR "cause of death" OR "causas de muerte" OR "causas de morte" OR "mortality" OR "mortalidad" OR "mortalidade" OR "death certificate*" OR "certificados de defuncion" OR "declaracao de obito")
+AND ("garbage code*" OR "codigos basura" OR "codigos lixo" OR "codigos garbage" OR "ill-defined" OR "mal definidas" OR "mal definidos" OR "unspecified cause*" OR "causas no especificadas" OR "causas nao especificadas" OR R00-R99)
+AND (redistribut* OR redistribucion OR redistribuicao OR reclassif* OR reclasificacion OR reclassificacao OR imput* OR algorithm* OR algoritmo* OR "machine learning" OR "aprendizaje automatico" OR "aprendizado de maquina" OR "proportional distribution" OR "distribucion proporcional" OR "multiple cause*" OR "causas multiples" OR "causas multiplas" OR bayes* OR linkage OR "verbal autops*" OR "autopsia verbal")

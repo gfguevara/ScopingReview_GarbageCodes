@@ -1,80 +1,99 @@
 -- authors.lua
--- Convierte el bloque `author` de authors.yml (lista de mapas con name,
--- affiliations, corresponding...) en una lista de autores con superíndices de
--- afiliación, y añade tras el título el bloque de afiliaciones y la persona
--- de correspondencia. Las plantillas por defecto de pandoc no saben imprimir
--- autores definidos como mapas (en PDF/HTML/Word aparece "true").
---
--- Uso (en el YAML del Rmd, dentro de pandoc_args de cada formato):
---   pandoc_args: ["--metadata-file=authors.yml", "--lua-filter=authors.lua"]
+-- Convierte authors.yml en una sola línea continua de autores con superíndices,
+-- compatible con los templates nativos de Pandoc en PDF, Word y HTML.
 
-local stringify = pandoc.utils.stringify
-
-local function str(x)
-  if x == nil then return "" end
-  return stringify(x)
+local function to_plain_string(v)
+  if v == nil then return "" end
+  return pandoc.utils.stringify(v)
 end
 
 function Pandoc(doc)
   local meta = doc.meta
   if meta.author == nil or meta.affiliations == nil then
-    return nil -- nada que hacer si no hay authors.yml cargado
+    return nil
   end
 
-  -- id de afiliación -> número
-  local aff_number, aff_list = {}, {}
+  -- 1. Mapeo de id de afiliación a número
+  local aff_number = {}
+  local aff_list = {}
   for _, aff in ipairs(meta.affiliations) do
-    aff_number[str(aff.id)] = str(aff.number)
-    aff_list[#aff_list + 1] = aff
+    local id = to_plain_string(aff.id)
+    local num = to_plain_string(aff.number)
+    aff_number[id] = num
+    table.insert(aff_list, aff)
   end
 
-  -- línea de autores con superíndices
-  local authors = pandoc.List()
-  local corresponding = nil
-  for _, a in ipairs(meta.author) do
+  -- 2. Construir la cadena continua de autores con superíndices
+  local author_inlines = pandoc.Inlines({})
+  local corresponding_author = nil
+
+  for i, a in ipairs(meta.author) do
+    -- Separador entre autores: coma y espacio
+    if i > 1 then
+      author_inlines:insert(pandoc.Str(","))
+      author_inlines:insert(pandoc.Space())
+    end
+
+    -- Nombre del autor
+    local name = to_plain_string(a.name)
+    author_inlines:insert(pandoc.Str(name))
+
+    -- Recoger números de afiliación
     local marks = {}
     if a.affiliations ~= nil then
       for _, r in ipairs(a.affiliations) do
-        marks[#marks + 1] = aff_number[str(r.ref)] or "?"
+        local ref_id = to_plain_string(r.ref)
+        if aff_number[ref_id] then
+          table.insert(marks, aff_number[ref_id])
+        end
       end
     end
-    local sup = table.concat(marks, ",")
-    if str(a.corresponding) == "true" then
-      corresponding = a
-      sup = (sup ~= "" and (sup .. ",") or "") .. "*"
-    end
-    local inl = pandoc.Inlines({ pandoc.Str(str(a.name)) })
-    if sup ~= "" then
-      inl:insert(pandoc.Superscript({ pandoc.Str(sup) }))
-    end
-    authors:insert(pandoc.MetaInlines(inl))
-  end
-  meta.author = pandoc.MetaList(authors)
 
-  -- bloque de afiliaciones (+ correspondencia) justo después del título
-  local lines = pandoc.Inlines({})
+    -- Si es autor de correspondencia, añadir asterisco
+    if to_plain_string(a.corresponding) == "true" then
+      corresponding_author = a
+      table.insert(marks, "*")
+    end
+
+    -- Añadir superíndice si tiene afiliaciones
+    if #marks > 0 then
+      local sup_text = table.concat(marks, ",")
+      author_inlines:insert(pandoc.Superscript({ pandoc.Str(sup_text) }))
+    end
+  end
+
+  -- TRUCO MAESTRO: Envolver todos los autores en un único elemento de MetaList
+  -- Así la plantilla de Pandoc no genera bucles de comas vacías
+  meta.author = pandoc.MetaList({ pandoc.MetaInlines(author_inlines) })
+
+  -- 3. Construir bloque de afiliaciones y correspondencia (tras el título)
+  local aff_inlines = pandoc.Inlines({})
   for i, aff in ipairs(aff_list) do
-    if i > 1 then lines:insert(pandoc.LineBreak()) end
-    lines:insert(pandoc.Superscript({ pandoc.Str(str(aff.number)) }))
-    lines:insert(pandoc.Space())
-    lines:insert(pandoc.Str(
-      str(aff.name) .. ", " .. str(aff.city) .. ", " .. str(aff.country) .. "."))
-  end
-  if corresponding ~= nil and str(corresponding.email) ~= "" then
-    lines:insert(pandoc.LineBreak())
-    lines:insert(pandoc.Superscript({ pandoc.Str("*") }))
-    lines:insert(pandoc.Space())
-    lines:insert(pandoc.Str(
-      "Corresponding author: " .. str(corresponding.name) .. " (" ..
-      str(corresponding.email) .. ")."))
+    if i > 1 then aff_inlines:insert(pandoc.LineBreak()) end
+    aff_inlines:insert(pandoc.Superscript({ pandoc.Str(to_plain_string(aff.number)) }))
+    aff_inlines:insert(pandoc.Space())
+    aff_inlines:insert(pandoc.Str(
+      to_plain_string(aff.name) .. ", " .. to_plain_string(aff.city) .. ", " .. to_plain_string(aff.country) .. "."
+    ))
   end
 
-  local block = pandoc.Para(lines)
-  local blocks = pandoc.List({ block })
+  if corresponding_author ~= nil and to_plain_string(corresponding_author.email) ~= "" then
+    aff_inlines:insert(pandoc.LineBreak())
+    aff_inlines:insert(pandoc.Superscript({ pandoc.Str("*") }))
+    aff_inlines:insert(pandoc.Space())
+    aff_inlines:insert(pandoc.Str(
+      "Corresponding author: " .. to_plain_string(corresponding_author.name) .. " (" ..
+      to_plain_string(corresponding_author.email) .. ")."
+    ))
+  end
+
+  local aff_block = pandoc.Para(aff_inlines)
+  local blocks = pandoc.List({ aff_block })
+
   if FORMAT:match("latex") then
     blocks = pandoc.List({
       pandoc.RawBlock("latex", "\\begingroup\\footnotesize"),
-      block,
+      aff_block,
       pandoc.RawBlock("latex", "\\endgroup"),
     })
   end
@@ -82,5 +101,6 @@ function Pandoc(doc)
   local new_blocks = pandoc.List()
   new_blocks:extend(blocks)
   new_blocks:extend(doc.blocks)
+
   return pandoc.Pandoc(new_blocks, meta)
 end

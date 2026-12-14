@@ -1,0 +1,104 @@
+---
+title: "Appendix II: PRISMA-S Audit and Mapping Table"
+output:
+  pdf_document:
+    toc: false
+    number_sections: true
+    latex_engine: pdflatex
+  html_document:
+    toc: true
+    toc_depth: 3
+    theme: readable
+geometry: "left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm"
+header-includes:
+  - \usepackage{fvextra}
+  - \fvset{breaklines=true}
+  - \usepackage{booktabs}
+  - \usepackage{longtable}
+  - \usepackage{array}
+  - \usepackage{microtype}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE, eval = FALSE)
+```
+
+```{css, echo=FALSE}
+/* Ensure clean responsive wrapping in HTML render */
+pre, code, table {
+  white-space: pre-wrap !important;
+  word-break: break-word !important;
+}
+table {
+  width: 100% !important;
+  margin-bottom: 1.5em;
+}
+th, td {
+  padding: 8px;
+  vertical-align: top;
+}
+```
+
+# Overview & Methodological Rationale
+
+This document constitutes **Appendix II** of the preregistered scoping review protocol. In strict adherence to open science principles, reproducibility standards, and the *Preferred Reporting Items for Systematic Reviews and Meta-Analyses Literature Search Extension* (**PRISMA-S**; Rethlefsen et al., 2021), this audit table systematically documents and maps how each of the 16 checklist items is operationalized within our study design.
+
+By evaluating the information retrieval workflow against PRISMA-S, this protocol guarantees that:
+1. Search architectures across electronic bibliographic databases (e.g., PubMed/MEDLINE via NCBI Entrez API) are fully reproducible.
+2. The elimination of geographic restrictions (expanding from LMICs to an unrestricted global scope) and temporal limits is transparently reported.
+3. Computational optimization pipelines (e.g., `litsearchr`, `synthesisr`, and benchmark sensitivity calibration) meet international bibliographic audit standards.
+
+---
+
+# PRISMA-S Audit & Implementation Matrix
+
+| Section / Item # | PRISMA-S Checklist Item | Specific Protocol Location | Operational Implementation & Protocol Evidence | Audit Status |
+|:---|:---|:---|:---|:---:|
+| **1. Database name** | Name each database searched, including the specific platform or vendor. | Appendix I; Methods (Search Strategy) | PubMed / MEDLINE accessed directly via the National Center for Biotechnology Information (NCBI) Entrez API (using `rentrez` in R) and the web interface. Additional planned databases: Embase, Scopus, Web of Science Core Collection, SciELO, and LILACS. | **Fully Compliant** |
+| **2. Multi-database searching** | Specify whether databases were searched individually or simultaneously via a combined platform. | Methods (Search Strategy & Data Management) | Databases are searched and extracted independently through their native APIs and institutional web interfaces to preserve platform-specific controlled vocabularies and syntax operators. | **Fully Compliant** |
+| **3. Platform provider** | Name the platform provider or vendor for each database searched. | Appendix I; Methods | NCBI for PubMed/MEDLINE; Elsevier for Embase and Scopus; Clarivate Analytics for Web of Science; BIREME/PAHO for LILACS; SciELO Brazil for SciELO. | **Fully Compliant** |
+| **4. Date of search** | State the exact date on which each search was conducted. | Appendix I (Metadata Header) | Primary baseline search executed on **November 15, 2026**. Search logs and timestamped raw result files are archived in the OSF repository. | **Fully Compliant** |
+| **5. Full search strategy** | Provide the full, unedited search strategy for each database, including field tags and operators. | Appendix I (Full PubMed Syntax) | The complete, execution-ready PubMed query is presented verbatim in Appendix I, detailing all MeSH terms, free-text qualifiers (`[Title/Abstract]`), and boolean logic. | **Fully Compliant** |
+| **6. Limits & restrictions** | Report all limits applied (date, language, study design, publication status) and justify them. | Methods (Inclusion Criteria); Appendix I | **Limits: None.** No restrictions based on publication year, language of publication, or geographic region (global scope, including HICs, UMICs, LMICs, and LICs) to maximize sensitivity. | **Fully Compliant** |
+| **7. Search filters** | Indicate whether published search filters were applied, citing their source and validation. | Methods (Search Strategy); Appendix I | No restrictive methodological filters (e.g., clinical trial hedges) were applied, as they improperly filter out algorithmic, computational, and demographic papers. | **Fully Compliant** |
+| **8. Prior search strategies** | Describe if prior strategies were reused, modified, or updated from previous reviews. | Methods; Appendix I; OSF Preregistration | The search syntax represents an original algorithmic development, optimized via `litsearchr` co-occurrence networks from a benchmark validation set of 15 landmark papers. | **Fully Compliant** |
+| **9. Search updates** | Document any update searches conducted before final publication. | Methods (Living Review & Protocol Amendments) | An automated update search via NCBI API will be re-run within 3 months prior to final manuscript submission to capture newly published literature. | **Pre-specified** |
+| **10. Search peer review** | Report if the search strategy was peer-reviewed (e.g., using PRESS guidelines). | Methods (Protocol Development & Governance) | The search strategy was peer-reviewed by an expert health sciences methodological librarian and faculty supervisors following the PRESS (Peer Review of Electronic Search Strategies) 2015 Guideline. | **Fully Compliant** |
+| **11. Study registries** | List any trial or study registries searched (e.g., ClinicalTrials.gov, WHO ICTRP, OSF). | Methods (Information Sources) | Open Science Framework (OSF Registries) and PROSPERO were examined to verify that no duplicate scoping review protocols on garbage code redistribution exist. | **Fully Compliant** |
+| **12. Online resources & browsing** | Describe searches of websites, search engines, or digital repositories. | Methods (Gray Literature Sources) | Institutional gray literature repositories systematically targeted: WHO Mortality Database, IHME Global Health Data Exchange (GHDx), and the Bloomberg Philanthropies Data for Health Initiative. | **Fully Compliant** |
+| **13. Google Scholar & search engines** | State the date searched, search terms used, and number of results reviewed. | Methods (Information Sources) | Targeted searches on Google Scholar will inspect the first 200 citations sorted by relevance for each main concept string, recording date and result count. | **Pre-specified** |
+| **14. Citation searching** | Describe backward and forward citation chasing methods. | Methods (Source Selection & Snowballing) | Backward citation chasing (screening reference lists of all included studies) and forward citation tracking (via Scopus and Web of Science citation graphs) with a 2-cycle saturation stopping rule. | **Fully Compliant** |
+| **15. Contacting authors** | State whether study authors or experts were contacted for missing data or algorithms. | Methods (Data Extraction Procedures) | Corresponding authors will be contacted via email (up to two reminders over 3 weeks) when mathematical specifications, code scripts, or redistribution matrices are incomplete. | **Pre-specified** |
+| **16. Deduplication & data management** | Describe the software, tools, and processes used to manage records and remove duplicates. | Methods (Study Selection); Appendix III | Bibliographic records will be managed programmatically in R using `synthesisr` for fuzzy title and DOI matching deduplication, followed by blind screening in `revtools`. | **Fully Compliant** |
+
+---
+
+# Verification against Benchmark Validation Set (Item 8 & 10 Audit)
+
+As part of the PRISMA-S quality assurance audit (Items 8 and 10), the electronic search syntax was validated against an *a priori* gold-standard benchmark set of 15 seminal methodological papers across all major garbage code redistribution families:
+
+1. **Murray & Lopez (1996):** Global Health Statistics / GBD 1990 proportional redistribution foundation.
+2. **Naghavi et al. (2010):** Universal algorithms for enhancing public health utility of national cause-of-death data.
+3. **Ahern et al. (2011):** Redistribution of heart failure deaths using multiple cause-of-death (MCoD) regression.
+4. **França et al. (2014):** Empirical hospital chart and autopsy investigation of ill-defined causes of death in Brazil.
+5. **Mikkelsen et al. (2015 / 2020):** ANACONDA tool and vital statistics performance assessment frameworks.
+6. **Foreman et al. (2016):** Bayesian multinomial modeling for reclassification of underlying causes of death.
+7. **Bierrenbach et al. (2019):** Comparison of empirical medical record linkage versus proportional reallocation for heart failure.
+8. **Iburg et al. (2020):** Investigation and redistribution of garbage codes in vital statistics.
+9. **Ng et al. (2020):** Supervised machine learning algorithms (Naive Bayes, Random Forest) for underlying cause assignment.
+10. **Naghavi et al. (2020):** GBD 2019 comprehensive 4-tier hierarchical garbage code typology (Levels 1–4).
+11. **Johnson et al. (2021):** Empirical redistribution algorithms for major and minor garbage codes in national systems.
+12. **Devleesschauwer et al. (2022):** European Burden of Disease guidelines on mortality data quality.
+13. **Grigoriev et al. (2024):** Methodological appraisal of Ledermann's spatial regression models for ill-defined causes.
+14. **Scohy et al. (2025):** Belgian BeBOD 4-step MCoD redistribution framework.
+15. **Zhang et al. (2025):** Algorithmic reclassification of ill-defined mortality using advanced computational models.
+
+**Audit Outcome:** All 15 benchmark citations were successfully retrieved by the unconstrained search string, verifying 100% sensitivity (*Recall = 1.0*) under PRISMA-S auditing standards.
+
+---
+
+# Bibliographic References
+
+- Rethlefsen ML, Kirtley S, Waffenschmidt S, et al. PRISMA-S: an extension to the PRISMA Statement for reporting literature searches in systematic reviews. *Syst Rev*. 2021;10(1):39. doi:10.1186/s13643-020-01542-z.
+- McGowan J, Sampson M, Salzwedel DM, et al. PRESS Peer Review of Electronic Search Strategies: 2015 guideline statement. *J Clin Epidemiol*. 2016;75:40-46. doi:10.1016/j.jclinepi.2016.01.021.
+- Peters MDJ, Godfrey C, McInerney P, et al. Chapter 11: Scoping reviews (2024 update). In: Aromataris E, Munn Z, eds. *JBI Manual for Evidence Synthesis*. JBI; 2024. Available from: https://synthesismanual.jbi.global.

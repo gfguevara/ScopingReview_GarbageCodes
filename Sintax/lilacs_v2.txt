@@ -1,0 +1,13 @@
+PORTAL BVS (pesquisa.bvsalud.org) – BÚSQUEDA AVANZADA. 
+
+PASO 1 – Bloque 1 (población)
+tw:("vital statistics" OR "estadisticas vitales" OR "estatisticas vitais" OR "cause of death" OR "causes of death" OR "causas de muerte" OR "causas de morte" OR "causa basica" OR "death certificate*" OR "certificado de defuncion" OR "certificados de defuncion" OR "declaracao de obito" OR "sistema de informacoes sobre mortalidade" OR CRVS OR mortality OR mortalidad OR mortalidade)
+
+PASO 2 – Bloque 2 (códigos basura)
+tw:("garbage code*" OR "garbage cause*" OR "codigos basura" OR "codigos lixo" OR "codigos garbage" OR "causas garbage" OR "ill-defined" OR "ill defined" OR "mal definidas" OR "mal definidos" OR "mal definida" OR "R00-R99" OR "unspecified cause*" OR "causas no especificadas" OR "causas nao especificadas" OR "causas inespecificas" OR "intermediate cause*" OR "causas intermediarias") OR (tw:(misclassif* OR reclassif* OR reclasific* OR redistribu* OR realloc* OR reasign* OR "mala clasificacion" OR "ma classificacao") AND tw:("cause of death" OR "causes of death" OR "causas de muerte" OR "causas de morte" OR "causa basica" OR "declaracao de obito" OR "certificado de defuncion"))
+
+PASO 3 – Bloque 3 (métodos)
+tw:(redistribut* OR redistribucion OR redistribuicao OR reclassif* OR reclasificacion OR reclassificacao OR imput* OR algorithm* OR algoritmo* OR "machine learning" OR "aprendizaje automatico" OR "aprendizado de maquina" OR "artificial intelligence" OR "inteligencia artificial" OR "proportional distribution" OR "distribucion proporcional" OR "distribuicao proporcional" OR "multiple cause*" OR "causas multiples" OR "causas multiplas" OR bayes* OR linkage OR "relacionamento de bases" OR pareamento OR "verbal autops*" OR "autopsia verbal" OR "global burden of disease" OR "carga global de" OR "fator de correcao" OR "factores de correccion")
+
+PASO 4 – Combinación, solo LILACS
+(#1) AND (#2) AND (#3) AND db:("LILACS")

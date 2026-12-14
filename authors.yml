@@ -34,6 +34,7 @@ author:
     affiliations:
       - ref: ins
     roles:
+      - "Conceptualization"
       - "Investigation"
       - "Data curation"
       - "Writing – review & editing"
@@ -73,16 +74,6 @@ author:
       - "Investigation"
       - "Writing – review & editing"
 
-  - name: "Pablo A. Salazar"
-    orcid: "0000-0002-8265-5603"
-    affiliations:
-      - ref: ujmd
-    roles:
-      - "Supervision"
-      - "Project administration"
-      - "Resources"
-      - "Writing – review & editing"
-      
 affiliations:
   - id: unipd
     number: 1
@@ -92,7 +83,7 @@ affiliations:
 
   - id: ujmd
     number: 2
-    name: "Faculty of Health Sciences / Research Institute, Universidad Dr. José Matías Delgado"
+    name: "Public Health Department, Faculty of Health Sciences, Dr. José Matías Delgado University"
     city: "Antiguo Cuscatlán"
     country: "El Salvador"
     
